@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Adventure - Spiel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+</head>
+<body>    <div class="game-container">
+        <header class="game-header">
+            <h1>🧙‍♀️ Maja & Sophie: SQL-Abenteuer</h1>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="score">Zauberpunkte: <span id="score">0</span></div>
+        </header>
+        
+        <main class="game-main">
+            <div class="story-panel">
+                <div class="story-image" id="storyImage">
+                    <img src="" alt="Adventure Scene" id="chapterImage" style="display: none;">
+                </div>                <div class="story-content" id="storyContent">
+                    <h2 id="storyTitle">Lade Story...</h2>
+                    <p id="storyText">Einen Moment bitte...</p>
+                </div>
+                  <div class="character-display">
+                    <div class="character-group">
+                        <div class="character maja">
+                            <img src="/bilder/Maja.png" alt="Maja" class="character-game-image">
+                            <div class="character-name">Maja</div>
+                        </div>
+                        <div class="character sophie">
+                            <img src="/bilder/Sophie.png" alt="Sophie" class="character-game-image">
+                            <div class="character-name">Sophie</div>
+                        </div>
+                        <div class="character wibilia">
+                            <img src="/bilder/Wibilia.png" alt="Wibilia" class="character-game-image">
+                            <div class="character-name">Wibilia</div>
+                        </div>
+                    </div>
+
+                    <div class="orakel-crystal">
+                        <img src="/bilder/Orakelkristall.png" alt="Orakel-Kristall" class="crystal-image">
+                        <div class="speech-bubble" id="orakelSpeech">
+                            Willkommen, junge Abenteurerinnen! Der SQL-Wald wartet auf euch...
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="task-panel">                <div class="current-task" id="currentTask">
+                    <h3>📋 Aktuelle Aufgabe</h3>
+                    <p id="taskDescription">Lade Aufgabe...</p>
+                    <div class="task-buttons">
+                        <button class="btn btn-hint" onclick="showHint()">💡 Tipp anzeigen</button>
+                        <button class="btn btn-solution" onclick="showSolution()">📖 Lösung anzeigen</button>
+                    </div>
+                    <div class="hint" id="hintText" style="display: none;"></div>
+                    <div class="solution" id="solutionText" style="display: none;"></div>
+                </div>
+                  <div class="sql-editor">
+                    <label for="sqlQuery">🔮 Frage den Orakel-Kristall:</label>
+                    <textarea id="sqlQuery" rows="4" placeholder="Schreibe hier deine SQL-Abfrage für den Orakel-Kristall...
+Beispiel: SELECT name FROM orte WHERE symbol_auf_karte = 'Stern';">
+                    </textarea>
+                      <div class="editor-buttons">
+                        <button class="btn btn-primary" onclick="executeQuery()">✨ Orakel befragen</button>
+                        <button class="btn btn-secondary" onclick="testQuery()">🔍 Zauber testen</button>
+                        <button class="btn btn-info" onclick="showTables()">📊 Waldkarte anzeigen</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-panel">
+                <div class="result-display" id="resultDisplay">
+                    <h3>🎯 Ergebnis</h3>
+                    <div id="queryResult"></div>
+                </div>
+                
+                <div class="feedback" id="feedback" style="display: none;">
+                    <div class="feedback-content" id="feedbackContent"></div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Tables Reference Modal -->
+        <div id="tablesModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="hideTables()">&times;</span>
+                <h3>📊 Verfügbare Tabellen</h3>
+                <div class="tables-reference">
+                    <div class="table-info">
+                        <h4>kinder</h4>
+                        <p>Informationen über die Kinder im Wald</p>
+                        <ul>
+                            <li><strong>id:</strong> Eindeutige Nummer</li>
+                            <li><strong>name:</strong> Name des Kindes</li>
+                            <li><strong>alter:</strong> Alter in Jahren</li>
+                            <li><strong>mut:</strong> Mut-Level (0-100)</li>
+                            <li><strong>magie:</strong> Magische Fähigkeiten</li>
+                            <li><strong>ort_id:</strong> Aktueller Aufenthaltsort</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="table-info">
+                        <h4>orte</h4>
+                        <p>Die verschiedenen Orte im verzauberten Wald</p>
+                        <ul>
+                            <li><strong>id:</strong> Eindeutige Nummer</li>
+                            <li><strong>name:</strong> Name des Ortes</li>
+                            <li><strong>beschreibung:</strong> Beschreibung</li>
+                            <li><strong>ist_sicher:</strong> Sicherheit (1=sicher, 0=gefährlich)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="table-info">
+                        <h4>hexe</h4>
+                        <p>Informationen über die Hexen</p>
+                        <ul>
+                            <li><strong>id:</strong> Eindeutige Nummer</li>
+                            <li><strong>name:</strong> Name der Hexe</li>
+                            <li><strong>zauber_kraft:</strong> Magische Kraft</li>
+                            <li><strong>ist_boese:</strong> Gut oder böse</li>
+                            <li><strong>lieblings_zauber:</strong> Lieblingszauber</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="table-info">
+                        <h4>Weitere Tabellen</h4>
+                        <p><strong>zaubersprueche:</strong> Magische Zauber<br>
+                           <strong>gegenstaende:</strong> Magische Gegenstände</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->        <div class="navigation">
+            <button class="btn btn-nav" onclick="previousTask()" id="prevBtn" style="display: none;">⬅️ Vorherige</button>
+            <button class="btn btn-nav" onclick="nextTask()" id="nextBtn" style="display: none;">Weiter ➡️</button>
+            <a href="/" class="btn btn-secondary">🏠 Hauptmenü</a>
+        </div>
+    </div>
+    
+    <script>
+        // Globale Variablen
+        let currentChapter = 1;
+        let currentTask = 1;
+        let totalScore = 0;        // Spiel initialisieren
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM Content Loaded - Initializing game');
+            
+            // Warten bis alle Elemente geladen sind
+            setTimeout(() => {
+                console.log('Starting delayed initialization');
+                
+                // DOM-Elemente prüfen
+                const titleElement = document.getElementById('storyTitle');
+                const textElement = document.getElementById('storyText');
+                const taskElement = document.getElementById('taskDescription');
+                
+                console.log('Title element found:', !!titleElement);
+                console.log('Text element found:', !!textElement);
+                console.log('Task element found:', !!taskElement);
+                
+                currentChapter = 1;  // Sicherstellen, dass wir bei Kapitel 1 starten
+                currentTask = 1;
+                
+                loadStory(currentChapter);
+                updateProgress();
+                updateNavigation(); // Navigation aktualisieren
+            }, 100); // 100ms Verzögerung
+        });// Story laden
+        function loadStory(chapter) {
+            console.log('Loading story for chapter:', chapter);
+            fetch(`/api/story/${chapter}`)
+                .then(response => {
+                    console.log('Response status:', response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Story data received:', data);
+                    
+                    // Elemente holen und prüfen
+                    const titleElement = document.getElementById('storyTitle');
+                    const textElement = document.getElementById('storyText');
+                    const taskElement = document.getElementById('taskDescription');
+                    
+                    console.log('Elements check:', {
+                        title: !!titleElement,
+                        text: !!textElement,
+                        task: !!taskElement
+                    });
+                    
+                    // Inhalte setzen
+                    if (titleElement) {
+                        titleElement.textContent = data.title || 'Kapitel ' + chapter;
+                        console.log('Title set to:', data.title);
+                    }
+                    
+                    if (textElement) {
+                        textElement.textContent = data.text || 'Story wird geladen...';
+                        console.log('Text length:', data.text ? data.text.length : 0);
+                    }
+                    
+                    if (taskElement) {
+                        taskElement.textContent = data.task || 'Aufgabe wird geladen...';
+                        console.log('Task set to:', data.task);
+                    }                    // Bild anzeigen
+                    if (data.image) {
+                        const img = document.getElementById('chapterImage');
+                        if (img) {
+                            img.src = `/bilder/${data.image}`;
+                            img.style.display = 'block';
+                            console.log('Image set to:', img.src);
+                        }
+                    }
+                    
+                    // Charaktere anzeigen/verstecken basierend auf Kapitel
+                    updateCharacters(data.characters || []);
+                    
+                    // Hints und Lösungsbuttons zurücksetzen
+                    const hintElement = document.getElementById('hintText');
+                    if (hintElement) hintElement.style.display = 'none';
+                    
+                    const solutionElement = document.getElementById('solutionText');
+                    if (solutionElement) solutionElement.style.display = 'none';
+                    
+                    // Navigation aktualisieren
+                    updateNavigation();
+                })
+                .catch(error => {
+                    console.error('Fehler beim Laden der Story:', error);
+                    const titleElement = document.getElementById('storyTitle');
+                    const textElement = document.getElementById('storyText');
+                    
+                    if (titleElement) titleElement.textContent = 'Fehler beim Laden';
+                    if (textElement) textElement.textContent = 'Fehler beim Laden der Story: ' + error.message;
+                });
+        }
+        
+        // Charaktere aktualisieren
+        function updateCharacters(characters) {
+            const allCharacters = document.querySelectorAll('.character');
+            allCharacters.forEach(char => {
+                char.style.opacity = '0.3';
+            });
+            
+            characters.forEach(charName => {
+                const char = document.querySelector(`.character.${charName.toLowerCase()}`);
+                if (char) {
+                    char.style.opacity = '1';
+                }
+            });        }
+        
+        // Lösung anzeigen
+        function showSolution() {
+            fetch(`/api/solution/${currentChapter}`)
+                .then(response => response.json())
+                .then(data => {                    const solutionDiv = document.getElementById('solutionText');
+                    solutionDiv.innerHTML = `
+                        <h4>💡 Lösung:</h4>
+                        <div class="sql-code">${data.sql}</div>
+                        <p><strong>Erklärung:</strong> ${data.explanation}</p>
+                        <button class="btn btn-copy" onclick="copySolutionCode()">📋 Code kopieren</button>
+                    `;
+                    solutionDiv.style.display = 'block';
+                    
+                    // SQL-Code für späteren Zugriff speichern
+                    window.currentSolutionSQL = data.sql;
+                })
+                .catch(error => {
+                    console.error('Fehler beim Laden der Lösung:', error);
+                    document.getElementById('solutionText').innerHTML = '<p>Fehler beim Laden der Lösung.</p>';
+                    document.getElementById('solutionText').style.display = 'block';
+                });
+        }
+          // SQL-Code kopieren
+        function copySolution(sql) {
+            document.getElementById('sqlQuery').value = sql;
+            alert('✅ SQL-Code wurde in den Editor eingefügt!');
+        }
+        
+        // SQL-Code kopieren (sichere Version)
+        function copySolutionCode() {
+            if (window.currentSolutionSQL) {
+                document.getElementById('sqlQuery').value = window.currentSolutionSQL;
+                alert('✅ SQL-Code wurde in den Editor eingefügt!');
+            }
+        }
+        
+        // Navigation aktualisieren
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // "Vorherige" Button nur ab Kapitel 2 anzeigen
+            if (currentChapter <= 1) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'inline-block';
+                prevBtn.textContent = `⬅️ Kapitel ${currentChapter - 1}`;
+            }
+            
+            // "Weiter" Button verstecken bis Aufgabe gelöst
+            nextBtn.style.display = 'none';        }
+        
+        // Tipp anzeigen
+        function showHint() {
+            fetch(`/api/hint/${currentChapter}`)
+                .then(response => response.json())
+                .then(data => {
+                    const hintDiv = document.getElementById('hintText');
+                    hintDiv.innerHTML = `<h4>💡 Tipp:</h4><p>${data.hint || 'Kein Tipp verfügbar.'}</p>`;
+                    hintDiv.style.display = 'block';
+                })
+                .catch(error => {
+                    console.error('Fehler beim Laden des Tipps:', error);
+                    document.getElementById('hintText').innerHTML = '<h4>💡 Tipp:</h4><p>Fehler beim Laden des Tipps.</p>';
+                    document.getElementById('hintText').style.display = 'block';
+                });
+        }
+        
+        // SQL-Query ausführen
+        function executeQuery() {
+            const query = document.getElementById('sqlQuery').value.trim();
+            if (!query) {
+                alert('Bitte gib eine SQL-Abfrage ein!');
+                return;
+            }
+            
+            // Orakel-Sprech-Bubble aktualisieren
+            document.getElementById('orakelSpeech').textContent = 'Ich analysiere deine Abfrage...';
+            
+            fetch('/api/check_solution', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    query: query,
+                    chapter: currentChapter,
+                    task: currentTask
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                showResult(data);
+                if (data.correct) {
+                    totalScore += data.points || 10;
+                    document.getElementById('score').textContent = totalScore;
+                    document.getElementById('orakelSpeech').textContent = data.message;
+                    
+                    // Zeige "Weiter" Button
+                    setTimeout(() => {
+                        document.getElementById('nextBtn').style.display = 'inline-block';
+                    }, 2000);
+                } else {
+                    document.getElementById('orakelSpeech').textContent = data.message || 'Das war noch nicht ganz richtig. Versuche es nochmal!';
+                }
+            })
+            .catch(error => {
+                console.error('Fehler:', error);
+                showResult({ success: false, error: 'Verbindungsfehler' });
+            });
+        }
+        
+        // Query nur testen (ohne Validierung)
+        function testQuery() {
+            const query = document.getElementById('sqlQuery').value.trim();
+            if (!query) {
+                alert('Bitte gib eine SQL-Abfrage ein!');
+                return;
+            }
+            
+            fetch('/api/execute', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ query: query })
+            })
+            .then(response => response.json())
+            .then(data => {
+                showResult(data);
+            })
+            .catch(error => {
+                console.error('Fehler:', error);
+                showResult({ success: false, error: 'Verbindungsfehler' });
+            });
+        }
+        
+        // Ergebnis anzeigen
+        function showResult(data) {
+            const resultDiv = document.getElementById('queryResult');
+            const feedbackDiv = document.getElementById('feedback');
+            const feedbackContent = document.getElementById('feedbackContent');
+            
+            if (data.success !== false && data.result) {
+                // Tabelle erstellen
+                let html = '<table class="result-table"><thead>';
+                
+                if (data.result.length > 0) {
+                    // Header
+                    html += '<tr>';
+                    Object.keys(data.result[0]).forEach(key => {
+                        html += `<th>${key}</th>`;
+                    });
+                    html += '</tr></thead><tbody>';
+                    
+                    // Daten
+                    data.result.forEach(row => {
+                        html += '<tr>';
+                        Object.values(row).forEach(value => {
+                            html += `<td>${value !== null ? value : 'NULL'}</td>`;
+                        });
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table>';
+                } else {
+                    html = '<p>Keine Ergebnisse gefunden.</p>';
+                }
+                
+                resultDiv.innerHTML = html;
+            } else {
+                resultDiv.innerHTML = `<p class="error">Fehler: ${data.error || 'Unbekannter Fehler'}</p>`;
+            }
+            
+            // Feedback anzeigen
+            if (data.message) {
+                feedbackContent.innerHTML = `<p>${data.message}</p>`;
+                feedbackDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    feedbackDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // Tabellen anzeigen
+        function showTables() {
+            document.getElementById('tablesModal').style.display = 'block';
+        }
+        
+        // Tabellen verstecken
+        function hideTables() {
+            document.getElementById('tablesModal').style.display = 'none';
+        }
+          // Navigation
+        function nextTask() {
+            currentChapter++;
+            currentTask = 1;
+            loadStory(currentChapter);
+            updateProgress();
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('hintText').style.display = 'none';
+            document.getElementById('solutionText').style.display = 'none';
+            document.getElementById('sqlQuery').value = '';
+            updateNavigation();
+        }
+        
+        function previousTask() {
+            if (currentChapter > 1) {
+                currentChapter--;
+                currentTask = 1;
+                loadStory(currentChapter);
+                updateProgress();
+                document.getElementById('nextBtn').style.display = 'none';
+                document.getElementById('hintText').style.display = 'none';
+                document.getElementById('solutionText').style.display = 'none';
+                updateNavigation();
+            }
+        }
+        
+        // Fortschritt aktualisieren
+        function updateProgress() {
+            const progress = (currentChapter / 40) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+        
+        // Modal schließen
+        window.onclick = function(event) {
+            const modal = document.getElementById('tablesModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

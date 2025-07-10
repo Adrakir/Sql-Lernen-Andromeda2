@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maja & Sophie: SQL-Abenteuer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Titelbild -->
+        <div class="title-section">
+            <img src="/bilder/Titel.png" alt="Titel" class="title-image">
+            <h1>Maja & Sophie: Abenteuer im SQL-Wald</h1>
+            <p class="subtitle">Lerne SQL durch ein magisches Abenteuer! 🌟</p>
+        </div>
+
+        <!-- Charaktere -->
+        <div class="characters">
+            <div class="character">
+                <h3>👧 Maja</h3>
+                <p>Mutige Abenteurerin</p>
+            </div>
+            <div class="character">
+                <h3>👧‍🦰 Sophie</h3>
+                <p>Braune Zöpfe, sehr klug</p>
+            </div>
+            <div class="character">
+                <h3>🧙‍♀️ Wibilia</h3>
+                <p>Quirlige Hexe</p>
+            </div>
+        </div>
+
+        <!-- Spiel-Optionen -->
+        <div class="game-options">
+            <div class="option-card">
+                <h3>🎮 Spiel starten</h3>
+                <p>Beginne das Abenteuer im Fliederwald</p>
+                <button onclick="startGame()" class="btn btn-primary">Abenteuer beginnen</button>
+            </div>
+
+            <div class="option-card">
+                <h3>📚 Grundlagen</h3>
+                <p>Lerne die SQL-Grundlagen</p>
+                <button onclick="showBasics()" class="btn btn-secondary">Grundlagen lernen</button>
+            </div>
+
+            <div class="option-card">
+                <h3>🏆 Weitere Abenteuer</h3>
+                <p>Erkunde mehr Geschichten</p>
+                <button onclick="showMoreAdventures()" class="btn btn-secondary">Mehr entdecken</button>
+            </div>
+        </div>
+
+        <!-- Lernziele -->
+        <div class="learning-goals">
+            <h3>🎯 Was du lernst:</h3>
+            <div class="goals-grid">
+                <div class="goal" onclick="toggleGoal(this)">
+                    <span class="goal-icon">✅</span>
+                    <span>Multiple Lösungen</span>
+                    <div class="goal-detail">Verschiedene Wege zum Ziel finden</div>
+                </div>
+                <div class="goal" onclick="toggleGoal(this)">
+                    <span class="goal-icon">📋</span>
+                    <span>Schritt für Schritt</span>
+                    <div class="goal-detail">Aufgaben in kleine Teile zerlegen</div>
+                </div>
+                <div class="goal" onclick="toggleGoal(this)">
+                    <span class="goal-icon">⚡</span>
+                    <span>Sofortiges Feedback</span>
+                    <div class="goal-detail">Direkte Rückmeldung zu deinen Lösungen</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startGame() {
+            window.location.href = '/game';
+        }
+
+        function showBasics() {
+            alert('📚 SQL-Grundlagen:\n\n• SELECT - Daten auswählen\n• FROM - Aus welcher Tabelle\n• WHERE - Bedingungen setzen\n• AND/OR - Mehrere Bedingungen');
+        }
+
+        function showMoreAdventures() {
+            alert('🏆 Weitere Abenteuer kommen bald!\n\nFreue dich auf:\n• Das Kristall-Rätsel\n• Der verzauberte Garten\n• Die Geheimnisse der Zeitmaschine');
+        }
+
+        function toggleGoal(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Button Test</title>
+</head>
+<body>
+    <h1>Test der Button-Funktionen</h1>
+    
+    <button onclick="testDatabase()">Test Datenbank</button>
+    <button onclick="testTutorial()">Test Tutorial</button>
+    
+    <script>
+        function testDatabase() {
+            console.log('Testing database...');
+            window.open('/api/tables', '_blank');
+        }
+        
+        function testTutorial() {
+            console.log('Testing tutorial...');
+            alert('📚 SQL-Tutorial:\n\n• SELECT - Daten auswählen\n• FROM - Aus welcher Tabelle\n• WHERE - Bedingungen setzen\n• AND/OR - Mehrere Bedingungen\n• JOIN - Tabellen verbinden\n\nDrücke "Adventure starten" um loszulegen!');
+        }
+    </script>
+</body>
+</html>

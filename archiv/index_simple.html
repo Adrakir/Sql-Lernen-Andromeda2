@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Adventure - Maja & Sophie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #00b894;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .characters {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .character {
+            text-align: center;
+        }
+        .character img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>🌲 Maja & Sophie: SQL-Abenteuer 🧙‍♀️</h1>
+            <h2>Ein magisches Adventure mit SQL-Rätseln</h2>
+            <p>Begleite die beiden Freundinnen auf ihrer Reise durch den verzauberten SQL-Wald!</p>
+        </header>
+        
+        <main>
+            <div class="characters">
+                <div class="character">
+                    <img src="/bilder/Maja.png" alt="Maja">
+                    <h3>Maja</h3>
+                    <p>Die mutige Abenteurerin</p>
+                </div>
+                <div class="character">
+                    <img src="/bilder/Sophie.png" alt="Sophie">
+                    <h3>Sophie</h3>
+                    <p>Die kluge Problemlöserin</p>
+                </div>
+                <div class="character">
+                    <img src="/bilder/Wibilia.png" alt="Wibilia">
+                    <h3>Wibilia</h3>
+                    <p>Die schrullige Hexe</p>
+                </div>
+            </div>
+            
+            <div class="game-info">
+                <h3>🎮 Das Abenteuer</h3>
+                <p>
+                    40 spannende Kapitel voller SQL-Rätsel warten auf euch! 
+                    Von einfachen SELECT-Abfragen bis hin zu komplexen JOINs - 
+                    lernt SQL spielerisch im verzauberten Wald.
+                </p>
+            </div>
+              <div class="action-buttons">
+                <a href="/game" class="btn">
+                    <img src="/bilder/Start-Icon.png" alt="Start" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">
+                    🚀 Abenteuer Starten
+                </a>
+                <a href="#" class="btn" onclick="showHelp()">
+                    <img src="/bilder/Hilfe-Icon.png" alt="Hilfe" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">
+                    ❓ Hilfe
+                </a>
+                <a href="#" class="btn" onclick="showSQL()">
+                    <img src="/bilder/SQL.png" alt="SQL" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 8px;">
+                    📚 SQL Lernen
+                </a>
+            </div>
+        </main>
+    </div>    <script>
+        function showHelp() {
+            alert('Willkommen zum SQL-Adventure!\n\nSo spielst du:\n1. Lies die Geschichte\n2. Löse die SQL-Rätsel\n3. Sammle Zauberpunkte\n4. Erlebe das Finale!\n\nViel Spaß!');
+        }
+
+        function showSQL() {
+            alert('SQL-Konzepte im Spiel:\n\n📊 SELECT - Daten abfragen\n🔍 WHERE - Bedingungen\n🔗 JOIN - Tabellen verbinden\n📈 GROUP BY - Gruppieren\n📋 ORDER BY - Sortieren\n➕ INSERT - Daten einfügen\n✏️ UPDATE - Daten ändern\n🗑️ DELETE - Daten löschen\n\nUnd viele mehr!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Andromeda - Das Echo der Zeit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Weltraum-Hintergrundeffekte */
+        .space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: sparkle 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hauptinhalt */
+        .main-content {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            width: 100%;
+            border: 2px solid #00d4ff;
+        }
+
+        .game-title {
+            color: #00d4ff;
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 25px #00d4ff;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+
+        .game-subtitle {
+            color: #ff6b35;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px #ff6b35;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .title-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .title-image:hover {
+            transform: scale(1.02);
+        }
+
+        h1 {
+            color: #00d4ff;
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px #00d4ff;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #ff6b35;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            text-shadow: 0 0 10px #ff6b35;
+        }
+
+        .description {
+            color: #e0e0e0;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .characters {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .character {
+            text-align: center;
+            transition: transform 0.3s ease;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .character:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .character img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #00d4ff;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #00d4ff;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .character-role {
+            color: #ff6b35;
+            font-size: 0.8em;
+        }
+
+        .start-button {
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: #000;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.6em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .start-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+            background: linear-gradient(45deg, #0099cc, #00d4ff);
+        }
+
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-button:hover::before {
+            left: 100%;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .feature-text {
+            color: #e0e0e0;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+
+        .story-preview {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .story-preview h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .story-preview p {
+            color: #e0e0e0;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .tech-spec {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+        }
+
+        .tech-spec strong {
+            color: #00d4ff;
+        }
+
+        /* Verfügbare Tabellen Sektion */
+        .available-tables-section {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .available-tables-section h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+
+        .available-tables-section p {
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .table-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .table-button {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.5);
+            border-radius: 12px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 120px;
+            color: #fff;
+            font-family: inherit;
+        }
+
+        .table-button:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.4), rgba(0, 212, 255, 0.2));
+            border-color: #00d4ff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .table-button .table-icon {
+            font-size: 1.8em;
+        }
+
+        .table-button .table-name {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #00d4ff;
+        }
+
+        /* Modal für Tabellenstrukturen */
+        .table-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .table-modal-content {
+            background: linear-gradient(135deg, rgba(0, 20, 40, 0.95), rgba(0, 10, 30, 0.95));
+            margin: 5% auto;
+            padding: 30px;
+            border: 2px solid #00d4ff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+            position: relative;
+        }
+
+        .table-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .table-modal-title {
+            color: #00d4ff;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2em;
+            color: #ff6b35;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 107, 53, 0.2);
+            transform: scale(1.1);
+        }
+
+        .modal-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-table th {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.2));
+            color: #ffd700;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            border: none;
+            text-align: left;
+        }
+
+        .modal-table td {
+            padding: 12px 20px;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        .modal-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-table tr:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .data-type {
+            color: #ff6b35;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .column-name {
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .sample-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .sample-section h4 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.8);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .game-title {
+                font-size: 2.8em;
+            }
+            
+            .game-subtitle {
+                font-size: 1.3em;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .characters {
+                gap: 20px;
+            }
+            
+            .character img {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .start-button {
+                padding: 15px 30px;
+                font-size: 1.3em;
+            }
+
+            /* Responsive Modal */
+            .table-modal-content {
+                margin: 2% auto;
+                padding: 20px;
+                width: 95%;
+                max-height: 90vh;
+            }
+            
+            .table-buttons {
+                gap: 10px;
+            }
+            
+            .table-button {
+                min-width: 100px;
+                padding: 12px 15px;
+            }
+            
+            .modal-table th,
+            .modal-table td {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="space-background">
+        <div class="stars"></div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <!-- Haupttitel über dem Bild -->
+            <h1 class="game-title">MISSION ANDROMEDA</h1>
+            <p class="game-subtitle">Das Echo der Zeit - Ein SQL-Weltraum-Abenteuer</p>
+            
+            <!-- Titelbild -->
+            <img src="/bilder3/Titel.png" alt="Mission Andromeda Titel" class="title-image" 
+                 onerror="this.style.display='none'">
+            
+            <p class="description">
+                Begleite <strong>Elara Renner</strong>, eine 15-jährige Raumfahrt-Kadettin, auf ihrer 
+                epischen Überlebensreise auf dem fremden Planeten Andromeda-7! Nach dem Absturz der 
+                USS Pioneer muss sie SQL-Befehle meistern, um ihre Crew zu retten und die Geheimnisse 
+                einer längst verloren geglaubten Zivilisation zu entdecken.
+            </p>
+
+            <!-- Story Preview -->
+            <div class="story-preview">
+                <h3>📖 Die Geschichte beginnt...</h3>
+                <p>
+                    <em>"Die Realität hatte nicht genug Platz für ihren Fehler. Was als glorreicher 
+                    Testlauf begann, endete in Chaos. Die Pioneer wurde aus dem bekannten Raum gerissen 
+                    und in eine wirbelnde Singularität geschleudert..."</em>
+                </p>
+                <p>
+                    Elara erwacht auf einem fremden Planeten unter violettem Himmel. Captain Eva Nasa ist 
+                    verletzt, die Systeme ausgefallen. Nur durch geschickte Datenbank-Abfragen kann 
+                    sie das Schiff reparieren und das Rätsel der USS Kormoran lösen.
+                </p>
+            </div>
+
+            <!-- Charaktere -->
+            <div class="characters">
+                <div class="character">
+                    <img src="/bilder3/Elara-Icon.png" alt="Elara Renner" 
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iMzgiIGZpbGw9IiMwMGQ0ZmYiLz4KPHN2Zz4='">
+                    <div class="character-name">Elara Renner</div>
+                    <div class="character-role">Kadettin & Protagonistin</div>
+                </div>
+                <div class="character">
+                    <img src="/bilder3/Eva.png" alt="Captain Eva Nasa"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1zbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iMzgiIGZpbGw9IiNmZjZiMzUiLz4KPHN2Zz4='">
+                    <div class="character-name">Captain Eva Nasa</div>
+                    <div class="character-role">Verletzte Kommandantin</div>
+                </div>
+                <div class="character">
+                    <img src="/bilder3/Kepler.png" alt="Kepler der Spürhund"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1zbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iMzgiIGZpbGw9IiM5NmNlYjQiLz4KPHN2Zz4='">
+                    <div class="character-name">Kepler</div>
+                    <div class="character-role">Treuer Begleiter</div>
+                </div>
+                <div class="character">
+                    <img src="/bilder3/Wrack.png" alt="USS Pioneer"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1zbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iMzgiIGZpbGw9IiM0NWI3ZDEiLz4KPHN2Zz4='">
+                    <div class="character-name">USS Pioneer</div>
+                    <div class="character-role">Gestrandetes Raumschiff</div>
+                </div>
+            </div>
+
+            <!-- Verfügbare Tabellen -->
+            <div class="available-tables-section">
+                <h3>📊 Verfügbare Tabellen</h3>
+                <p>Erkunde die Datenbank-Strukturen vor dem Spielstart:</p>
+                <div class="table-buttons">
+                    <button class="table-button" onclick="showTableStructure('crew')">
+                        <span class="table-icon">👥</span>
+                        <span class="table-name">crew</span>
+                    </button>
+                    <button class="table-button" onclick="showTableStructure('systeme')">
+                        <span class="table-icon">🛰️</span>
+                        <span class="table-name">systeme</span>
+                    </button>
+                    <button class="table-button" onclick="showTableStructure('ressourcen')">
+                        <span class="table-icon">⚡</span>
+                        <span class="table-name">ressourcen</span>
+                    </button>
+                    <button class="table-button" onclick="showTableStructure('planeten')">
+                        <span class="table-icon">🪐</span>
+                        <span class="table-name">planeten</span>
+                    </button>
+                    <button class="table-button" onclick="showTableStructure('signale')">
+                        <span class="table-icon">📡</span>
+                        <span class="table-name">signale</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabellen-Modals -->
+            <div id="tableModal" class="table-modal">
+                <div class="table-modal-content">
+                    <div class="table-modal-header">
+                        <h2 class="table-modal-title" id="modalTableTitle">Tabellen-Struktur</h2>
+                        <button class="close-modal" onclick="closeTableModal()">&times;</button>
+                    </div>
+                    <div id="modalTableContent">
+                        <!-- Hier wird der Tabelleninhalt dynamisch eingefügt -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Start Button -->
+            <a href="/andromeda-spiel" class="start-button">
+                🌟 Mission starten 🌟
+            </a>
+
+            <!-- Skill-Tree Button -->
+            </div>
+  
+
+            <!-- Benutzer-Profil oben rechts -->
+            <div class="user-profile-header" style="position: absolute; top: 30px; right: 30px; z-index: 100;">
+                <div class="profile-button-index" onclick="toggleIndexProfileMenu()" style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    background: rgba(255, 255, 255, 0.1);
+                    border: 1px solid #00ffff;
+                    border-radius: 25px;
+                    padding: 8px 15px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    color: #ffffff;
+                    font-size: 0.9em;
+                ">
+                    <span class="profile-avatar" style="
+                        background: linear-gradient(135deg, #ff6b35, #f7931e);
+                        border-radius: 50%;
+                        width: 24px;
+                        height: 24px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 0.8em;
+                    ">👤</span>
+                    <span>Spieler-Profil</span>
+                    <span class="dropdown-arrow" style="transition: transform 0.3s ease; font-size: 0.7em;">▼</span>
+                </div>
+                <div class="profile-dropdown-index" id="indexProfileDropdown" style="
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    right: 0;
+                    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                    border: 1px solid #00ffff;
+                    border-radius: 10px;
+                    min-width: 200px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                    z-index: 1000;
+                    margin-top: 5px;
+                    overflow: hidden;
+                ">
+                    <div class="profile-menu-item" onclick="showSkillTree()" style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        padding: 12px 16px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        color: #ffffff;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                    ">
+                        <span class="menu-icon" style="width: 20px; text-align: center;">🌟</span>
+                        SQL Skills
+                    </div>
+                    <div class="profile-menu-item" onclick="saveIndexProgress()" style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        padding: 12px 16px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        color: #ffffff;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                    ">
+                        <span class="menu-icon" style="width: 20px; text-align: center;">💾</span>
+                        Fortschritt speichern
+                    </div>
+                    <div class="profile-menu-item" onclick="loadProgress()" style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        padding: 12px 16px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        color: #ffffff;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                    ">
+                        <span class="menu-icon" style="width: 20px; text-align: center;">📂</span>
+                        Fortschritt laden
+                    </div>
+                    <div class="profile-menu-item" onclick="showIndexHandbook()" style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        padding: 12px 16px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        color: #ffffff;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                    ">
+                        <span class="menu-icon" style="width: 20px; text-align: center;">📖</span>
+                        Handbuch
+                    </div>
+                    <div class="profile-menu-item" onclick="resetProgress()" style="
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+                        padding: 12px 16px;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        color: #ffffff;
+                    ">
+                        <span class="menu-icon" style="width: 20px; text-align: center;">🔄</span>
+                        Neu starten
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🎮</div>
+                    <div class="feature-title">40 Spannende Kapitel</div>
+                    <div class="feature-text">Erlebe Elaras komplette Reise von Grundlagen bis zu fortgeschrittenen SQL-Techniken</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🛸</div>
+                    <div class="feature-title">Science-Fiction Setting</div>
+                    <div class="feature-text">Tauche ein in eine realistische Weltraum-Geschichte mit wissenschaftlicher Genauigkeit</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Realistische Datenbanken</div>
+                    <div class="feature-text">Arbeite mit authentischen Raumschiff-Systemen, Crew-Daten und Planeten-Scans</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">Progressive Schwierigkeit</div>
+                    <div class="feature-text">Von SELECT bis JOIN - lerne SQL durch packende Überlebensaufgaben</div>
+                </div>
+            </div>
+
+            <!-- Technische Spezifikationen -->
+            <div class="tech-specs">
+                <div class="tech-spec">
+                    <strong>Lernziele:</strong> SELECT, WHERE, JOIN, GROUP BY, COUNT, SUM, AVG
+                </div>
+                <div class="tech-spec">
+                    <strong>Altersempfehlung:</strong> 12+ Jahre
+                </div>
+                <div class="tech-spec">
+                    <strong>Spieldauer:</strong> 3-5 Stunden
+                </div>
+                <div class="tech-spec">
+                    <strong>Schwierigkeit:</strong> Anfänger bis Fortgeschritten
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Erweiterte Sternen-Animation
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            const starCount = 100;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.backgroundColor = '#fff';
+                star.style.borderRadius = '50%';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animation = `twinkle ${Math.random() * 3 + 2}s ease-in-out infinite`;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // CSS für Twinkle-Animation hinzufügen
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes twinkle {
+                0%, 100% { opacity: 0.3; }
+                50% { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Sterne beim Laden erstellen
+        window.addEventListener('load', createStars);
+
+        // Smooth Scrolling für bessere UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Alle Links mit sanftem Scrollen
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+
+        // Erweiterte Tabellen-Datenstrukturen mit mehr Schulungsdaten
+        const tableStructures = {
+            crew: {
+                icon: '👥',
+                description: 'Raumschiff-Besatzung',
+                columns: [
+                    { name: 'id', type: 'INTEGER', description: 'Eindeutige ID' },
+                    { name: 'name', type: 'TEXT', description: 'Name des Crew-Mitglieds' },
+                    { name: 'rang', type: 'TEXT', description: 'Position/Rang' },
+                    { name: 'spezialisierung', type: 'TEXT', description: 'Fachgebiet' },
+                    { name: 'erfahrung', type: 'INTEGER', description: 'Jahre Erfahrung' },
+                    { name: 'status', type: 'TEXT', description: 'Aktueller Status' },
+                    { name: 'standort', type: 'TEXT', description: 'Aktueller Standort' }
+                ],
+                sampleData: [
+                    ['1', 'Captain Eva Nasa', 'Captain', 'Raumschiffführung', '15', 'verletzt', 'Krankenstation'],
+                    ['2', 'Dr. Sarah Chen', 'Ärztin', 'Medizin', '12', 'aktiv', 'Krankenstation'],
+                    ['3', 'Marcus Rodriguez', 'Ingenieur', 'Antriebstechnik', '8', 'aktiv', 'Maschinenraum'],
+                    ['4', 'Zara Al-Rashid', 'Pilotin', 'Navigation', '10', 'aktiv', 'Kommandodecks'],
+                    ['5', 'Jin Watanabe', 'Kommunikationsoffizier', 'Signaltechnik', '6', 'aktiv', 'Funkzentrale'],
+                    ['6', 'Alex Thompson', 'Sicherheitschef', 'Verteidigung', '14', 'vermisst', 'unbekannt'],
+                    ['7', 'Dr. Maya Patel', 'Wissenschaftlerin', 'Xenobiologie', '9', 'aktiv', 'Labor'],
+                    ['8', 'Tom Bradley', 'Techniker', 'Wartung', '5', 'aktiv', 'Werkstatt']
+                ]
+            },
+            systeme: {
+                icon: '🛰️',
+                description: 'Schiffssysteme',
+                columns: [
+                    { name: 'id', type: 'INTEGER', description: 'System-ID' },
+                    { name: 'name', type: 'TEXT', description: 'Systemname' },
+                    { name: 'status', type: 'TEXT', description: 'Aktueller Status' },
+                    { name: 'energie_level', type: 'INTEGER', description: 'Energielevel in %' },
+                    { name: 'prioritaet', type: 'INTEGER', description: 'Wichtigkeit (1-10)' }
+                ],
+                sampleData: [
+                    ['1', 'Faltungs-Antrieb', 'zerstört', '0', '1'],
+                    ['2', 'Navigationssystem', 'offline', '15', '2'],
+                    ['3', 'Lebenserhaltung', 'stabil', '85', '1'],
+                    ['4', 'Kommunikationsarray', 'gestört', '30', '3'],
+                    ['5', 'Hauptenergie-Kern', 'kritisch', '45', '1'],
+                    ['6', 'Defensiv-Schilde', 'offline', '0', '2'],
+                    ['7', 'Langstrecken-Sensoren', 'teilweise aktiv', '60', '2'],
+                    ['8', 'Umwelt-Kontrolle', 'normal', '78', '4'],
+                    ['9', 'Computer-Core', 'stabil', '92', '1'],
+                    ['10', 'Notfall-Systeme', 'bereit', '100', '1']
+                ]
+            },
+            ressourcen: {
+                icon: '⚡',
+                description: 'Verfügbare Rohstoffe',
+                columns: [
+                    { name: 'id', type: 'INTEGER', description: 'Ressourcen-ID' },
+                    { name: 'material', type: 'TEXT', description: 'Material-Name' },
+                    { name: 'menge', type: 'INTEGER', description: 'Verfügbare Menge' },
+                    { name: 'standort', type: 'TEXT', description: 'Fundort' },
+                    { name: 'qualitaet', type: 'TEXT', description: 'Qualitätsstufe' }
+                ],
+                sampleData: [
+                    ['1', 'Iridium-Kristalle', '12', 'Kristallader Beta', 'hoch'],
+                    ['2', 'Eisenerz', '45', 'Felsspalte Alpha', 'mittel'],
+                    ['3', 'Gereinigtes Wasser', '156', 'Unterwasserader Delta', 'hoch'],
+                    ['4', 'Silikat-Verbindungen', '78', 'Tiefe Höhle Gamma', 'niedrig'],
+                    ['5', 'Atembare Luft', '89', 'Pioneer Tanks', 'mittel'],
+                    ['6', 'Notfall-Rationen', '23', 'Lagerraum 4', 'niedrig'],
+                    ['7', 'Medizinische Vorräte', '8', 'Krankenstation', 'hoch'],
+                    ['8', 'Quantenenergie-Zellen', '34', 'Energiekern', 'hoch'],
+                    ['9', 'Titanium-Legierung', '67', 'Schiffshülle', 'mittel'],
+                    ['10', 'Deuterium-Plasma', '122', 'Antriebskerke', 'hoch']
+                ]
+            },
+            planeten: {
+                icon: '🪐',
+                description: 'Entdeckte Planeten',
+                columns: [
+                    { name: 'id', type: 'INTEGER', description: 'Planeten-ID' },
+                    { name: 'name', type: 'TEXT', description: 'Planetenname' },
+                    { name: 'typ', type: 'TEXT', description: 'Planetentyp' },
+                    { name: 'atmosphaere', type: 'TEXT', description: 'Atmosphären-Zusammensetzung' },
+                    { name: 'temperatur', type: 'INTEGER', description: 'Durchschnittstemperatur in °C' },
+                    { name: 'bewohnbar', type: 'BOOLEAN', description: 'Bewohnbarkeit (0/1)' }
+                ],
+                sampleData: [
+                    ['1', 'Andromeda-7', 'Wüstenplanet', 'atembar', '-15', '1'],
+                    ['2', 'Heimat-Erde', 'Erdähnlich', 'optimal', '22', '1'],
+                    ['3', 'Gamma Centauri B', 'Gasriese', 'toxisch', '-180', '0'],
+                    ['4', 'Proxima Station', 'Raumstation', 'künstlich', '20', '1'],
+                    ['5', 'Beta Colony', 'Bergbauplanet', 'dünne Atmosphäre', '5', '1'],
+                    ['6', 'Kepler-442b', 'Supererde', 'sauerstoffreich', '18', '1'],
+                    ['7', 'Titan VII', 'Eisplanet', 'methanreich', '-220', '0'],
+                    ['8', 'Nova Terra', 'Dschungelwelt', 'feucht-warm', '28', '1'],
+                    ['9', 'Red Canyon', 'Wüstenwelt', 'trocken', '45', '0'],
+                    ['10', 'Ocean World', 'Wasserwelt', 'sauerstoffarm', '12', '1']
+                ]
+            },
+            signale: {
+                icon: '📡',
+                description: 'Empfangene Signale',
+                columns: [
+                    { name: 'id', type: 'INTEGER', description: 'Signal-ID' },
+                    { name: 'quelle', type: 'TEXT', description: 'Ursprung des Signals' },
+                    { name: 'frequenz', type: 'REAL', description: 'Frequenz in MHz' },
+                    { name: 'staerke', type: 'INTEGER', description: 'Signalstärke in dB' },
+                    { name: 'zeitstempel', type: 'TEXT', description: 'Empfangszeitpunkt' },
+                    { name: 'entschlüsselt', type: 'BOOLEAN', description: 'Entschlüsselt (0/1)' }
+                ],
+                sampleData: [
+                    ['1', 'Pioneer Notfallsignal', '121.5', '45', '2447-03-15 14:23', '1'],
+                    ['2', 'Unbekannte Alien-Quelle', '88.2', '78', '2447-03-16 09:12', '0'],
+                    ['3', 'USS Kormoran Notfallruf', '203.4', '67', '2447-02-28 11:30', '1'],
+                    ['4', 'Kristall-Resonanz-Echo', '156.7', '23', '2447-03-16 18:45', '0'],
+                    ['5', 'Planetare Interferenz', '95.8', '34', '2447-03-17 02:15', '0'],
+                    ['6', 'Deep Space Beacon', '234.1', '89', '2447-03-14 22:10', '1'],
+                    ['7', 'Quantenrauschen', '67.3', '12', '2447-03-18 03:45', '0'],
+                    ['8', 'Handels-Frequenz', '442.8', '56', '2447-03-17 15:22', '1'],
+                    ['9', 'Militär-Kanal', '189.4', '91', '2447-03-16 20:18', '1'],
+                    ['10', 'Automatisches Leuchtfeuer', '333.7', '43', '2447-03-19 08:30', '0']
+                ]
+            }
+        };
+
+        // Funktion zum Anzeigen der Tabellenstruktur mit SQL-Konsole
+        function showTableStructure(tableName) {
+            const table = tableStructures[tableName];
+            if (!table) return;
+
+            // Großes Modal für Tabelle + Konsole erstellen
+            const modal = document.createElement('div');
+            modal.className = 'enhanced-table-modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                    border: 2px solid #00ffff;
+                    border-radius: 15px;
+                    width: 95%;
+                    height: 90%;
+                    display: flex;
+                    flex-direction: column;
+                    color: white;
+                    overflow: hidden;
+                ">
+                    <!-- Header -->
+                    <div style="
+                        padding: 20px 30px;
+                        border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        background: rgba(0, 0, 0, 0.2);
+                    ">
+                        <h2 style="color: #00ffff; margin: 0;">${table.icon} Tabelle: ${tableName}</h2>
+                        <span onclick="this.closest('.enhanced-table-modal').remove()" style="
+                            color: #00ffff;
+                            font-size: 28px;
+                            cursor: pointer;
+                            padding: 5px;
+                            line-height: 1;
+                        ">&times;</span>
+                    </div>
+                    
+                    <!-- Content Container -->
+                    <div style="display: flex; flex: 1; overflow: hidden;">
+                        <!-- Linke Seite: Tabellen-Info -->
+                        <div style="
+                            flex: 1;
+                            padding: 20px;
+                            overflow-y: auto;
+                            border-right: 1px solid rgba(0, 255, 255, 0.3);
+                        ">
+                            <h3 style="color: #ff6b35; margin-bottom: 15px;">📋 Spalten-Struktur</h3>
+                            <div style="margin-bottom: 20px;">
+                                ${table.columns.map(col => `
+                                    <div style="
+                                        background: rgba(255, 255, 255, 0.1);
+                                        padding: 10px;
+                                        margin: 8px 0;
+                                        border-radius: 5px;
+                                        border-left: 3px solid #00ffff;
+                                    ">
+                                        <strong style="color: #00ffff;">${col.name}</strong> 
+                                        <span style="color: #ff6b35;">(${col.type})</span>
+                                        <div style="color: #ccc; font-size: 0.9em; margin-top: 5px;">${col.description}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <h3 style="color: #ff6b35; margin-bottom: 15px;">📊 Beispiel-Daten</h3>
+                            <div style="overflow-x: auto;">
+                                <table style="
+                                    width: 100%;
+                                    border-collapse: collapse;
+                                    background: rgba(255, 255, 255, 0.05);
+                                    border-radius: 5px;
+                                    overflow: hidden;
+                                ">
+                                    <thead>
+                                        <tr style="background: rgba(0, 255, 255, 0.2);">
+                                            ${table.columns.map(col => `
+                                                <th style="
+                                                    padding: 12px 8px;
+                                                    text-align: left;
+                                                    color: #00ffff;
+                                                    font-size: 0.9em;
+                                                ">${col.name}</th>
+                                            `).join('')}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${table.sampleData.map(row => `
+                                            <tr>
+                                                ${row.map(cell => `
+                                                    <td style="
+                                                        padding: 10px 8px;
+                                                        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                                                        color: #e0e0e0;
+                                                        font-size: 0.85em;
+                                                    ">${cell}</td>
+                                                `).join('')}
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Rechte Seite: SQL Konsole -->
+                        <div style="
+                            flex: 1;
+                            padding: 20px;
+                            display: flex;
+                            flex-direction: column;
+                        ">
+                            <h3 style="color: #ff6b35; margin-bottom: 15px;">� SQL Übungskonsole</h3>
+                            
+                            <!-- Beispiel-Buttons -->
+                            <div style="margin-bottom: 15px;">
+                                <div style="margin-bottom: 8px; color: #ccc; font-size: 0.9em;">Beispiel-Abfragen:</div>
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <button onclick="setExampleQuery('${tableName}', 'all')" style="
+                                        background: linear-gradient(135deg, #4CAF50, #45a049);
+                                        color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8em;
+                                    ">Alle anzeigen</button>
+                                    <button onclick="setExampleQuery('${tableName}', 'count')" style="
+                                        background: linear-gradient(135deg, #2196F3, #0b7dda);
+                                        color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8em;
+                                    ">Anzahl zählen</button>
+                                    <button onclick="setExampleQuery('${tableName}', 'first3')" style="
+                                        background: linear-gradient(135deg, #FF9800, #f57c00);
+                                        color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8em;
+                                    ">Erste 3</button>
+                                </div>
+                            </div>
+                            
+                            <!-- SQL Input -->
+                            <div style="flex: 1; display: flex; flex-direction: column;">
+                                <div style="margin-bottom: 8px; color: #ccc; font-size: 0.9em;">Deine SQL-Abfrage:</div>
+                                <textarea id="practice-sql-input" placeholder="SELECT * FROM ${tableName};" style="
+                                    flex: 1;
+                                    min-height: 120px;
+                                    max-height: 200px;
+                                    padding: 12px;
+                                    border: 1px solid #00ffff;
+                                    border-radius: 5px;
+                                    background: rgba(0, 0, 0, 0.4);
+                                    color: white;
+                                    font-family: 'Courier New', monospace;
+                                    font-size: 0.95em;
+                                    resize: vertical;
+                                    margin-bottom: 12px;
+                                ">SELECT * FROM ${tableName};</textarea>
+                                
+                                <button onclick="executePracticeQuery()" style="
+                                    background: linear-gradient(135deg, #ff6b35, #f7931e);
+                                    color: white;
+                                    border: none;
+                                    padding: 12px 24px;
+                                    border-radius: 5px;
+                                    cursor: pointer;
+                                    font-weight: bold;
+                                    margin-bottom: 15px;
+                                    transition: all 0.3s ease;
+                                " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                                    🚀 Abfrage ausführen
+                                </button>
+                                
+                                <!-- Ergebnis-Bereich -->
+                                <div style="
+                                    flex: 1;
+                                    min-height: 180px;
+                                    border: 1px solid rgba(255, 255, 255, 0.3);
+                                    border-radius: 5px;
+                                    background: rgba(0, 0, 0, 0.3);
+                                    padding: 12px;
+                                    overflow-y: auto;
+                                ">
+                                    <div id="practice-results" style="color: #ccc; font-size: 0.9em;">
+                                        💡 Hier werden die Ergebnisse deiner SQL-Abfrage angezeigt.<br><br>
+                                        <strong>Tipp:</strong> Probiere verschiedene SELECT-Befehle aus und experimentiere mit WHERE-Bedingungen!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Event-Listener für Schließen beim Klick außerhalb
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // Funktion zum Schließen des Modals
+        function closeTableModal() {
+            document.getElementById('tableModal').style.display = 'none';
+        }
+
+        // Modal schließen beim Klick außerhalb
+        window.onclick = function(event) {
+            const modal = document.getElementById('tableModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // ESC-Taste zum Schließen
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeTableModal();
+            }
+        });
+
+        // Skill-Tree Funktionalität auch für Index-Seite
+        function showSkillTree() {
+            const currentLevel = parseInt(localStorage.getItem('currentLevel')) || 1;
+            
+            fetch(`/api/skill-tree/${currentLevel}`)
+                .then(response => response.json())
+                .then(data => {
+                    renderSkillTree(data);
+                    document.getElementById('skillTreeModal').style.display = 'block';
+                })
+                .catch(error => {
+                    console.error('Fehler beim Laden des Skill-Trees:', error);
+                });
+        }
+
+        // Vereinfachte Skill-Tree Rendering-Funktion für Index
+        function renderSkillTree(data) {
+            let modal = document.getElementById('skillTreeModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'skillTreeModal';
+                modal.className = 'skill-tree-modal';
+                modal.innerHTML = '<div class="skill-tree-content"></div>';
+                document.body.appendChild(modal);
+                
+                // CSS laden
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = '/static/css/skill_tree.css';
+                document.head.appendChild(link);
+                
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+            
+            const content = modal.querySelector('.skill-tree-content');
+            const allSkills = data.alle_skills;
+            const freigeschaltet = data.freigeschaltet;
+            const currentLevel = data.aktuelles_level;
+            const fortschritt = data.fortschritt_prozent;
+            
+            content.innerHTML = `
+                <span class="close-skill-tree" onclick="document.getElementById('skillTreeModal').style.display='none'">&times;</span>
+                
+                <div class="skill-tree-header">
+                    <h2>🚀 SQL Skill-Tree - Mission Andromeda</h2>
+                    <div class="skill-tree-stats">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">${freigeschaltet.length}</div>
+                                <div class="stat-label">Erlernte Skills</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">${currentLevel}</div>
+                                <div class="stat-label">Aktuelles Level</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">${fortschritt}%</div>
+                                <div class="stat-label">Fortschritt</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">${19 - currentLevel}</div>
+                                <div class="stat-label">Verbleibende Level</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${fortschritt}%"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-grid">
+                    ${Object.entries(allSkills).map(([level, skills]) => {
+                        const levelNum = parseInt(level);
+                        const isUnlocked = levelNum <= currentLevel;
+                        const isCurrent = levelNum === currentLevel;
+                        
+                        let cssClass = 'skill-level';
+                        if (isUnlocked && !isCurrent) cssClass += ' unlocked';
+                        if (isCurrent) cssClass += ' current';
+                        if (levelNum > currentLevel) cssClass += ' locked';
+                        
+                        return `
+                            <div class="${cssClass}">
+                                <div class="level-number">
+                                    ${isUnlocked ? '✅' : isCurrent ? '🎯' : '🔒'} Level ${level}
+                                </div>
+                                <ul class="skill-list">
+                                    ${skills.map(skill => {
+                                        const isLearned = freigeschaltet.includes(skill);
+                                        return `
+                                            <li class="skill-item ${isLearned ? 'learned' : 'locked'}">
+                                                <span class="skill-icon ${isLearned ? 'learned' : 'locked'}"></span>
+                                                ${skill}
+                                            </li>
+                                        `;
+                                    }).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // SQL Übungskonsole Funktionen
+        function setExampleQuery(tableName, type) {
+            const textarea = document.getElementById('practice-sql-input');
+            if (!textarea) return;
+            
+            let query = '';
+            switch(type) {
+                case 'all':
+                    query = `SELECT * FROM ${tableName};`;
+                    break;
+                case 'count':
+                    query = `SELECT COUNT(*) FROM ${tableName};`;
+                    break;
+                case 'first3':
+                    query = `SELECT * FROM ${tableName} LIMIT 3;`;
+                    break;
+            }
+            
+            textarea.value = query;
+            textarea.focus();
+        }
+
+        function executePracticeQuery() {
+            const textarea = document.getElementById('practice-sql-input');
+            const resultsDiv = document.getElementById('practice-results');
+            
+            if (!textarea || !resultsDiv) return;
+            
+            const query = textarea.value.trim();
+            if (!query) {
+                resultsDiv.innerHTML = '<div style="color: #ff6b35;">❌ Bitte gib eine SQL-Abfrage ein!</div>';
+                return;
+            }
+            
+            resultsDiv.innerHTML = '<div style="color: #00ffff;">🔄 Führe Abfrage aus...</div>';
+            
+            fetch('/api/execute_sql', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ query: query })
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    if (result.data && result.data.length > 0) {
+                        let html = `<div style="color: #4CAF50; margin-bottom: 10px;">✅ Abfrage erfolgreich! ${result.data.length} Zeile(n) gefunden:</div>`;
+                        
+                        // Tabelle erstellen
+                        html += '<table style="width: 100%; border-collapse: collapse; font-size: 0.8em;">';
+                        html += '<thead><tr>';
+                        result.columns.forEach(col => {
+                            html += `<th style="padding: 6px; background: rgba(0, 255, 255, 0.2); border: 1px solid #00ffff; color: #00ffff;">${col}</th>`;
+                        });
+                        html += '</tr></thead><tbody>';
+                        
+                        result.data.forEach(row => {
+                            html += '<tr>';
+                            result.columns.forEach(col => {
+                                const value = row[col];
+                                html += `<td style="padding: 6px; border: 1px solid rgba(255, 255, 255, 0.2); color: #e0e0e0;">${value !== null && value !== undefined ? value : 'NULL'}</td>`;
+                            });
+                            html += '</tr>';
+                        });
+                        
+                        html += '</tbody></table>';
+                        resultsDiv.innerHTML = html;
+                    } else {
+                        resultsDiv.innerHTML = '<div style="color: #FF9800;">ℹ️ Abfrage erfolgreich, aber keine Daten gefunden.</div>';
+                    }
+                } else {
+                    resultsDiv.innerHTML = `<div style="color: #f44336;">❌ Fehler: ${result.error}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('SQL-Fehler:', error);
+                resultsDiv.innerHTML = `<div style="color: #f44336;">❌ Verbindungsfehler: ${error.message}</div>`;
+            });
+        }
+
+        // Index Profil-Funktionen
+        function toggleIndexProfileMenu() {
+            const dropdown = document.getElementById('indexProfileDropdown');
+            const button = document.querySelector('.profile-button-index');
+            
+            if (dropdown.style.display === 'none' || !dropdown.style.display) {
+                dropdown.style.display = 'block';
+                button.classList.add('active');
+            } else {
+                dropdown.style.display = 'none';
+                button.classList.remove('active');
+            }
+        }
+
+        // Handbuch-Funktion
+        function showHandbook() {
+            // Erstelle ein Modal für das Handbuch
+            const modal = document.createElement('div');
+            modal.className = 'handbook-modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                    border: 2px solid #00ffff;
+                    border-radius: 15px;
+                    width: 90%;
+                    max-width: 800px;
+                    height: 80%;
+                    display: flex;
+                    flex-direction: column;
+                    color: white;
+                    overflow: hidden;
+                ">
+                    <!-- Header -->
+                    <div style="
+                        padding: 20px 30px;
+                        border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        background: rgba(0, 0, 0, 0.2);
+                    ">
+                        <h2 style="color: #00ffff; margin: 0;">📖 SQL-Handbuch - Mission Andromeda</h2>
+                        <span onclick="this.closest('.handbook-modal').remove()" style="
+                            color: #00ffff;
+                            font-size: 28px;
+                            cursor: pointer;
+                            padding: 5px;
+                            line-height: 1;
+                        ">&times;</span>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div style="
+                        flex: 1;
+                        padding: 20px;
+                        overflow-y: auto;
+                        line-height: 1.6;
+                    ">
+                        <h3 style="color: #ff6b35; margin-bottom: 15px;">🚀 Grundlagen</h3>
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">SELECT - Daten abfragen</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM crew;</code> - Alle Spalten der Crew-Tabelle</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT name, rang FROM crew;</code> - Nur Name und Rang</p>
+                        </div>
+
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">WHERE - Daten filtern</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM crew WHERE status = 'aktiv';</code> - Nur aktive Crew-Mitglieder</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM systeme WHERE energie_level > 50;</code> - Systeme mit mehr als 50% Energie</p>
+                        </div>
+
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">ORDER BY - Sortieren</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM crew ORDER BY erfahrung DESC;</code> - Nach Erfahrung absteigend</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM signale ORDER BY staerke;</code> - Nach Signalstärke aufsteigend</p>
+                        </div>
+
+                        <h3 style="color: #ff6b35; margin: 20px 0 15px 0;">⚡ Funktionen</h3>
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">COUNT, SUM, AVG</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT COUNT(*) FROM crew;</code> - Anzahl aller Crew-Mitglieder</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT AVG(energie_level) FROM systeme;</code> - Durchschnittlicher Energielevel</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT SUM(menge) FROM ressourcen;</code> - Gesamtmenge aller Ressourcen</p>
+                        </div>
+
+                        <h3 style="color: #ff6b35; margin: 20px 0 15px 0;">🔧 Tipps für Anfänger</h3>
+                        <div style="background: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid #00ffff;">
+                            <ul style="margin: 0; padding-left: 20px;">
+                                <li style="margin: 8px 0;">Vergiss nicht das Semikolon (;) am Ende!</li>
+                                <li style="margin: 8px 0;">SQL-Befehle können groß oder klein geschrieben werden</li>
+                                <li style="margin: 8px 0;">Nutze ' (einfache Anführungszeichen) für Text-Werte</li>
+                                <li style="margin: 8px 0;">* bedeutet "alle Spalten"</li>
+                                <li style="margin: 8px 0;">Mit LIMIT kannst du die Anzahl der Ergebnisse begrenzen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Event-Listener für Schließen beim Klick außerhalb
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // Fehlende Funktionen für das Profil-Dropdown
+        function saveIndexProgress() {
+            // Da es auf der Startseite noch keinen Spielstand gibt, zeige eine Info-Nachricht
+            showNotification('Starte das Spiel, um deinen Fortschritt zu speichern! 🚀', 'info');
+            toggleIndexProfileMenu();
+        }
+
+        function loadProgress() {
+            try {
+                const savedProgress = localStorage.getItem('andromedaProgress');
+                if (savedProgress) {
+                    const progress = JSON.parse(savedProgress);
+                    showNotification(`Spielstand geladen! Level ${progress.currentLevel || 1} 📂`, 'success');
+                } else {
+                    showNotification('Kein gespeicherter Spielstand gefunden! 🔍', 'warning');
+                }
+            } catch (error) {
+                showNotification('Fehler beim Laden des Spielstands! ❌', 'error');
+            }
+            toggleIndexProfileMenu();
+        }
+
+        function resetProgress() {
+            if (confirm('Möchtest du wirklich von vorne beginnen? Alle Fortschritte gehen verloren!')) {
+                localStorage.clear();
+                showNotification('Spielstand zurückgesetzt! 🔄', 'info');
+                location.reload();
+            }
+            toggleIndexProfileMenu();
+        }
+
+        function showIndexHandbook() {
+            showHandbook(); // Verwende die gleiche Funktion
+            toggleIndexProfileMenu();
+        }
+
+        // SQL-Handbuch anzeigen
+        function showHandbook() {
+            // Erstelle ein Modal für das Handbuch
+            const modal = document.createElement('div');
+            modal.className = 'handbook-modal';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+                    border: 2px solid #00ffff;
+                    border-radius: 15px;
+                    width: 90%;
+                    max-width: 800px;
+                    height: 80%;
+                    display: flex;
+                    flex-direction: column;
+                    color: white;
+                    overflow: hidden;
+                ">
+                    <!-- Header -->
+                    <div style="
+                        padding: 20px 30px;
+                        border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        background: rgba(0, 0, 0, 0.2);
+                    ">
+                        <h2 style="color: #00ffff; margin: 0;">📖 SQL-Handbuch - Mission Andromeda</h2>
+                        <span onclick="this.closest('.handbook-modal').remove()" style="
+                            color: #00ffff;
+                            font-size: 28px;
+                            cursor: pointer;
+                            padding: 5px;
+                            line-height: 1;
+                        ">&times;</span>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div style="
+                        flex: 1;
+                        padding: 20px;
+                        overflow-y: auto;
+                        line-height: 1.6;
+                    ">
+                        <h3 style="color: #ff6b35; margin-bottom: 15px;">🚀 Grundlagen</h3>
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">SELECT - Daten abfragen</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM crew;</code> - Alle Spalten der Crew-Tabelle</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT name, rang FROM crew;</code> - Nur Name und Rang</p>
+                        </div>
+
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">WHERE - Daten filtern</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM crew WHERE status = 'aktiv';</code> - Nur aktive Crew-Mitglieder</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM systeme WHERE energie_level > 50;</code> - Systeme mit mehr als 50% Energie</p>
+                        </div>
+
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">ORDER BY - Sortieren</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM crew ORDER BY erfahrung DESC;</code> - Nach Erfahrung absteigend</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT * FROM signale ORDER BY staerke;</code> - Nach Signalstärke aufsteigend</p>
+                        </div>
+
+                        <h3 style="color: #ff6b35; margin: 20px 0 15px 0;">⚡ Funktionen</h3>
+                        <div style="margin-bottom: 20px; background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #00ffff;">COUNT, SUM, AVG</h4>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT COUNT(*) FROM crew;</code> - Anzahl aller Crew-Mitglieder</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT AVG(energie_level) FROM systeme;</code> - Durchschnittlicher Energielevel</p>
+                            <p style="margin: 10px 0;"><code style="background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 3px;">SELECT SUM(menge) FROM ressourcen;</code> - Gesamtmenge aller Ressourcen</p>
+                        </div>
+
+                        <h3 style="color: #ff6b35; margin: 20px 0 15px 0;">🔧 Tipps für Anfänger</h3>
+                        <div style="background: rgba(0, 255, 255, 0.1); padding: 15px; border-radius: 8px; border-left: 4px solid #00ffff;">
+                            <ul style="margin: 0; padding-left: 20px;">
+                                <li style="margin: 8px 0;">Vergiss nicht das Semikolon (;) am Ende!</li>
+                                <li style="margin: 8px 0;">SQL-Befehle können groß oder klein geschrieben werden</li>
+                                <li style="margin: 8px 0;">Nutze ' (einfache Anführungszeichen) für Text-Werte</li>
+                                <li style="margin: 8px 0;">* bedeutet "alle Spalten"</li>
+                                <li style="margin: 8px 0;">Mit LIMIT kannst du die Anzahl der Ergebnisse begrenzen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Event-Listener für Schließen beim Klick außerhalb
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+
+        // Benachrichtigungen anzeigen
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 10000;
+                padding: 15px 25px;
+                border-radius: 8px;
+                color: white;
+                font-weight: bold;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                max-width: 400px;
+            `;
+            
+            // Typ-spezifische Farben
+            const colors = {
+                'success': 'linear-gradient(135deg, #4CAF50, #45a049)',
+                'error': 'linear-gradient(135deg, #f44336, #d32f2f)',
+                'warning': 'linear-gradient(135deg, #FF9800, #f57c00)',
+                'info': 'linear-gradient(135deg, #2196F3, #1976D2)'
+            };
+            
+            notification.style.background = colors[type] || colors.info;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animation einblenden
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Nach 4 Sekunden ausblenden
+            setTimeout(() => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // SQL Übungskonsole Funktionen
+        function setExampleQuery(tableName, type) {
+            const textarea = document.getElementById('practice-sql-input');
+            if (!textarea) return;
+            
+            let query = '';
+            switch(type) {
+                case 'all':
+                    query = `SELECT * FROM ${tableName};`;
+                    break;
+                case 'count':
+                    query = `SELECT COUNT(*) FROM ${tableName};`;
+                    break;
+                case 'first3':
+                    query = `SELECT * FROM ${tableName} LIMIT 3;`;
+                    break;
+            }
+            
+            textarea.value = query;
+            textarea.focus();
+        }
+
+        function executePracticeQuery() {
+            const textarea = document.getElementById('practice-sql-input');
+            const resultsDiv = document.getElementById('practice-results');
+            
+            if (!textarea || !resultsDiv) return;
+            
+            const query = textarea.value.trim();
+            if (!query) {
+                resultsDiv.innerHTML = '<div style="color: #ff6b35;">❌ Bitte gib eine SQL-Abfrage ein!</div>';
+                return;
+            }
+            
+            resultsDiv.innerHTML = '<div style="color: #00ffff;">🔄 Führe Abfrage aus...</div>';
+            
+            fetch('/api/execute_sql', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ query: query })
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.success) {
+                    if (result.data && result.data.length > 0) {
+                        let html = `<div style="color: #4CAF50; margin-bottom: 10px;">✅ Abfrage erfolgreich! ${result.data.length} Zeile(n) gefunden:</div>`;
+                        
+                        // Tabelle erstellen
+                        html += '<table style="width: 100%; border-collapse: collapse; font-size: 0.8em;">';
+                        html += '<thead><tr>';
+                        result.columns.forEach(col => {
+                            html += `<th style="padding: 6px; background: rgba(0, 255, 255, 0.2); border: 1px solid #00ffff; color: #00ffff;">${col}</th>`;
+                        });
+                        html += '</tr></thead><tbody>';
+                        
+                        result.data.forEach(row => {
+                            html += '<tr>';
+                            result.columns.forEach(col => {
+                                const value = row[col];
+                                html += `<td style="padding: 6px; border: 1px solid rgba(255, 255, 255, 0.2); color: #e0e0e0;">${value !== null && value !== undefined ? value : 'NULL'}</td>`;
+                            });
+                            html += '</tr>';
+                        });
+                        
+                        html += '</tbody></table>';
+                        resultsDiv.innerHTML = html;
+                    } else {
+                        resultsDiv.innerHTML = '<div style="color: #FF9800;">ℹ️ Abfrage erfolgreich, aber keine Daten gefunden.</div>';
+                    }
+                } else {
+                    resultsDiv.innerHTML = `<div style="color: #f44336;">❌ Fehler: ${result.error}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('SQL-Fehler:', error);
+                resultsDiv.innerHTML = `<div style="color: #f44336;">❌ Verbindungsfehler: ${error.message}</div>`;
+            });
+        }
+
+        // Schließe Index Dropdown wenn außerhalb geklickt wird
+        document.addEventListener('click', function(event) {
+            const profileMenu = document.querySelector('.user-profile-header');
+            if (profileMenu && !profileMenu.contains(event.target)) {
+                const dropdown = document.getElementById('indexProfileDropdown');
+                const button = document.querySelector('.profile-button-index');
+                if (dropdown && button) {
+                    dropdown.style.display = 'none';
+                    button.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

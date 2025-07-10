@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Adventure Game Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main_menu.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <header class="main-header">
+            <div class="logo-container">
+                <h1 class="main-title">🎮 SQL Adventure Game Collection</h1>
+                <p class="subtitle">Drei spannende SQL-Lernspiele für Schüler</p>
+            </div>
+        </header>
+
+        <main class="games-grid">
+            <!-- Spiel 1: Maja & Sophie (Hexe Wald) -->
+            <div class="game-card">
+                <div class="game-header">
+                    <img src="/bilder/Bild1.png" alt="Hexe Wald" class="game-image">
+                    <div class="game-overlay">
+                        <h2>🧙‍♀️ Maja & Sophie</h2>
+                        <h3>Abenteuer im SQL-Wald</h3>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-description">
+                        <p><strong>40 spannende Kapitel</strong> mit der Hexe Wibilia und dem Orakel-Kristall!</p>
+                        <ul class="features-list">
+                            <li>🔮 Classic Adventure-Gameplay</li>
+                            <li>📚 Alle SQL-Konzepte (SELECT bis DELETE)</li>
+                            <li>🎨 Wunderschöne Pixel-Art</li>
+                            <li>🏆 Zertifikat am Ende</li>
+                        </ul>
+                    </div>
+                    <div class="game-actions">
+                        <a href="http://localhost:5000" class="btn btn-primary" target="_blank">
+                            ▶️ Spiel starten
+                        </a>
+                        <div class="game-info">
+                            <span class="difficulty">⭐⭐⭐ Fortgeschritten</span>
+                            <span class="chapters">📖 40 Kapitel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spiel 2: Maja & Sophie (Spiel 1) -->
+            <div class="game-card">
+                <div class="game-header">
+                    <img src="/bilder2/Bild1.png" alt="Spiel 1" class="game-image">
+                    <div class="game-overlay">
+                        <h2>🌸 Maja & Sophie</h2>
+                        <h3>Die ersten Schritte</h3>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-description">
+                        <p><strong>Einsteigerfreundlich</strong> - perfekt für SQL-Neulinge!</p>
+                        <ul class="features-list">
+                            <li>🌱 Sanfter Einstieg</li>
+                            <li>📝 Grundlagen von SELECT</li>
+                            <li>🎯 Klare Aufgaben</li>
+                            <li>💡 Viele Hilfestellungen</li>
+                        </ul>
+                    </div>
+                    <div class="game-actions">
+                        <a href="http://localhost:5001" class="btn btn-primary" target="_blank">
+                            ▶️ Spiel starten
+                        </a>
+                        <div class="game-info">
+                            <span class="difficulty">⭐ Anfänger</span>
+                            <span class="chapters">📖 10 Kapitel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spiel 3: Mission Andromeda -->
+            <div class="game-card">
+                <div class="game-header">
+                    <img src="/bilder3/Bild1.png" alt="Mission Andromeda" class="game-image">
+                    <div class="game-overlay">
+                        <h2>🚀 Mission Andromeda</h2>
+                        <h3>Das Echo der Zeit</h3>
+                    </div>
+                </div>
+                <div class="game-content">
+                    <div class="game-description">
+                        <p><strong>Science-Fiction Abenteuer</strong> mit Elara auf einem fremden Planeten!</p>
+                        <ul class="features-list">
+                            <li>🌌 Sci-Fi Setting</li>
+                            <li>🛸 Raumschiff-Datenbanken</li>
+                            <li>🔬 Komplexe SQL-Challenges</li>
+                            <li>🎮 Moderne UI mit Skill-Tree</li>
+                        </ul>
+                    </div>
+                    <div class="game-actions">
+                        <a href="http://localhost:5002" class="btn btn-primary" target="_blank">
+                            ▶️ Spiel starten
+                        </a>
+                        <div class="game-info">
+                            <span class="difficulty">⭐⭐ Mittel</span>
+                            <span class="chapters">📖 19 Kapitel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <h3>🎯 Lernziele</h3>
+                <div class="learning-goals">
+                    <div class="goal-category">
+                        <h4>📊 Grundlagen</h4>
+                        <p>SELECT, WHERE, ORDER BY</p>
+                    </div>
+                    <div class="goal-category">
+                        <h4>🔗 Verknüpfungen</h4>
+                        <p>JOINs, Subqueries</p>
+                    </div>
+                    <div class="goal-category">
+                        <h4>📈 Analyse</h4>
+                        <p>GROUP BY, Funktionen</p>
+                    </div>
+                    <div class="goal-category">
+                        <h4>✏️ Änderungen</h4>
+                        <p>INSERT, UPDATE, DELETE</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="installation-info">
+                <h3>💻 Installation & Start</h3>
+                <div class="instructions">
+                    <div class="instruction-step">
+                        <span class="step-number">1</span>
+                        <p>Starte die Server für die gewünschten Spiele:</p>
+                        <code>python app.py</code> (Hexe Wald, Port 5000)<br>
+                        <code>python spiel1_maja_sophie/app_spiel1.py</code> (Spiel 1, Port 5001)<br>
+                        <code>python mission_andromeda.py</code> (Andromeda, Port 5002)
+                    </div>
+                    <div class="instruction-step">
+                        <span class="step-number">2</span>
+                        <p>Klicke auf "Spiel starten" beim gewünschten Spiel</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Prüfe Server-Status beim Laden
+        document.addEventListener('DOMContentLoaded', function() {
+            checkServerStatus();
+        });
+
+        async function checkServerStatus() {
+            const games = [
+                { port: 5000, name: 'Hexe Wald' },
+                { port: 5001, name: 'Spiel 1' },
+                { port: 5002, name: 'Andromeda' }
+            ];
+
+            for (let game of games) {
+                try {
+                    const response = await fetch(`http://localhost:${game.port}`, { mode: 'no-cors' });
+                    updateGameStatus(game.port, true);
+                } catch (error) {
+                    updateGameStatus(game.port, false);
+                }
+            }
+        }
+
+        function updateGameStatus(port, isOnline) {
+            const card = document.querySelector(`a[href="http://localhost:${port}"]`).closest('.game-card');
+            if (isOnline) {
+                card.classList.add('server-online');
+                card.classList.remove('server-offline');
+            } else {
+                card.classList.add('server-offline');
+                card.classList.remove('server-online');
+            }
+        }
+    </script>
+</body>
+</html>

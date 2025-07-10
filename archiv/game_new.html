@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maja & Sophie: Das Abenteuer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='game.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>🌟 Maja & Sophie: SQL-Abenteuer</h1>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+                <span class="progress-text">Kapitel <span id="currentChapter">1</span> von 5</span>
+            </div>
+        </header>
+
+        <!-- Hauptspielbereich -->
+        <div class="game-main">
+            <!-- Story-Bereich -->
+            <div class="story-section">
+                <div class="story-image">
+                    <img id="storyImage" src="/bilder/Bild1.png" alt="Waldkarte">
+                </div>
+                <div class="story-content">
+                    <h2 id="storyTitle">Die geheimnisvolle Karte</h2>
+                    <p id="storyText">An einem sonnigen Nachmittag entdecken die besten Freundinnen Maja und Sophie eine alte Pergamentrolle...</p>
+                </div>
+            </div>
+
+            <!-- SQL-Editor Bereich -->
+            <div class="sql-section">
+                <div class="task-panel">
+                    <h3>🎯 Deine Aufgabe:</h3>
+                    <p id="currentTask">Orakel, zeige uns den Namen des Ortes, der auf der Karte mit einem "Stern" markiert ist.</p>
+                    
+                    <!-- Orakel-Hinweise -->
+                    <div class="oracle-panel">
+                        <button id="hintButton" class="btn btn-hint" onclick="getHint()">
+                            🔮 Orakel um Hinweis bitten
+                        </button>
+                        <div id="hintDisplay" class="hint-display" style="display: none;">
+                            <p id="hintText"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-panel">
+                    <h3>💻 SQL-Editor:</h3>
+                    <textarea id="sqlEditor" placeholder="Gib hier deine SQL-Abfrage ein..."></textarea>
+                    <div class="editor-buttons">
+                        <button onclick="executeSql()" class="btn btn-execute">⚡ Abfrage ausführen</button>
+                        <button onclick="showSolution()" class="btn btn-solution">💡 Lösung anzeigen</button>
+                        <button onclick="clearEditor()" class="btn btn-clear">🗑️ Löschen</button>
+                    </div>
+                </div>
+
+                <!-- Ergebnis-Bereich -->
+                <div class="result-panel">
+                    <h3>📊 Ergebnis:</h3>
+                    <div id="sqlResult"></div>
+                    <div id="feedback" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button onclick="previousChapter()" id="prevBtn" class="btn btn-nav" disabled>⬅️ Vorheriges</button>
+            <button onclick="nextChapter()" id="nextBtn" class="btn btn-nav" disabled>Nächstes ➡️</button>
+            <button onclick="goHome()" class="btn btn-home">🏠 Startseite</button>
+        </div>
+    </div>
+
+    <script>
+        let currentChapter = 1;
+        let maxChapter = 40;
+        let chapterCompleted = [false, false, false, false, false];
+
+        // Spiel initialisieren
+        document.addEventListener('DOMContentLoaded', function() {
+            loadChapter(1);
+        });
+
+        // Kapitel laden
+        async function loadChapter(chapter) {
+            try {
+                const response = await fetch(`/api/story/${chapter}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    alert('Kapitel nicht gefunden!');
+                    return;
+                }
+
+                currentChapter = chapter;
+                document.getElementById('currentChapter').textContent = chapter;
+                document.getElementById('storyTitle').textContent = data.title;
+                document.getElementById('storyText').textContent = data.text;
+                document.getElementById('currentTask').textContent = data.task;
+                document.getElementById('storyImage').src = `/bilder/${data.image}`;
+                
+                // Progress Bar aktualisieren
+                const progress = (chapter / maxChapter) * 100;
+                document.getElementById('progressBar').style.width = progress + '%';
+                
+                // Navigation aktualisieren
+                document.getElementById('prevBtn').disabled = (chapter === 1);
+                document.getElementById('nextBtn').disabled = !chapterCompleted[chapter - 1];
+                
+                // Editor leeren
+                document.getElementById('sqlEditor').value = '';
+                document.getElementById('sqlResult').innerHTML = '';
+                document.getElementById('feedback').innerHTML = '';
+                document.getElementById('hintDisplay').style.display = 'none';
+                
+            } catch (error) {
+                console.error('Fehler beim Laden des Kapitels:', error);
+            }
+        }
+
+        // SQL ausführen
+        async function executeSql() {
+            const query = document.getElementById('sqlEditor').value.trim();
+            
+            if (!query) {
+                alert('Bitte gib eine SQL-Abfrage ein!');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/execute_sql', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        chapter: currentChapter
+                    })
+                });
+
+                const data = await response.json();
+                displayResult(data);
+                
+                if (data.is_correct) {
+                    chapterCompleted[currentChapter - 1] = true;
+                    document.getElementById('nextBtn').disabled = false;
+                }
+                
+            } catch (error) {
+                console.error('Fehler bei der SQL-Ausführung:', error);
+                alert('Fehler bei der Verbindung zum Server!');
+            }
+        }
+
+        // Ergebnis anzeigen
+        function displayResult(data) {
+            const resultDiv = document.getElementById('sqlResult');
+            const feedbackDiv = document.getElementById('feedback');
+            
+            if (data.error) {
+                resultDiv.innerHTML = `<div class="error">❌ ${data.error}</div>`;
+                feedbackDiv.innerHTML = '';
+                return;
+            }
+
+            // Tabelle erstellen
+            let tableHtml = '<table class="result-table"><thead><tr>';
+            data.columns.forEach(col => {
+                tableHtml += `<th>${col}</th>`;
+            });
+            tableHtml += '</tr></thead><tbody>';
+            
+            data.rows.forEach(row => {
+                tableHtml += '<tr>';
+                row.forEach(cell => {
+                    tableHtml += `<td>${cell}</td>`;
+                });
+                tableHtml += '</tr>';
+            });
+            tableHtml += '</tbody></table>';
+            
+            resultDiv.innerHTML = tableHtml;
+            
+            // Feedback anzeigen
+            if (data.is_correct) {
+                feedbackDiv.innerHTML = `
+                    <div class="success">
+                        ✅ ${data.message}
+                        <br>🎉 Du kannst zum nächsten Kapitel!
+                    </div>
+                `;
+            } else {
+                feedbackDiv.innerHTML = `
+                    <div class="partial">
+                        ⚠️ ${data.message}
+                        <br>💭 Versuche es nochmal oder bitte das Orakel um einen Hinweis!
+                    </div>
+                `;
+            }
+        }
+
+        // Orakel-Hinweise
+        async function getHint() {
+            try {
+                const response = await fetch(`/api/hint/${currentChapter}`);
+                const data = await response.json();
+                
+                document.getElementById('hintText').textContent = data.hint;
+                document.getElementById('hintDisplay').style.display = 'block';
+                
+            } catch (error) {
+                console.error('Fehler beim Abrufen des Hinweises:', error);
+            }
+        }
+
+        // Lösung anzeigen
+        async function showSolution() {
+            const solutions = {
+                1: "SELECT name FROM orte WHERE symbol_auf_karte = 'Stern';",
+                2: "SELECT * FROM orte WHERE name = 'Murmelwiese';",
+                3: "SELECT lagerort_name FROM zutatenlager WHERE zutat = 'Mondstaub';",
+                4: "SELECT pflanzenname FROM flora WHERE typ = 'Kraut' AND farbe = 'blau';",
+                5: "SELECT name FROM früchte WHERE geschmack = 'süß' OR geschmack = 'sauer';"
+            };
+            
+            const solution = solutions[currentChapter];
+            if (solution) {
+                document.getElementById('sqlEditor').value = solution;
+            }
+        }
+
+        // Editor leeren
+        function clearEditor() {
+            document.getElementById('sqlEditor').value = '';
+            document.getElementById('sqlResult').innerHTML = '';
+            document.getElementById('feedback').innerHTML = '';
+        }
+
+        // Navigation
+        function previousChapter() {
+            if (currentChapter > 1) {
+                loadChapter(currentChapter - 1);
+            }
+        }
+
+        function nextChapter() {
+            if (currentChapter < maxChapter && chapterCompleted[currentChapter - 1]) {
+                loadChapter(currentChapter + 1);
+            }
+        }
+
+        function goHome() {
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Andromeda - Das Echo der Zeit</title>
+    <link rel="stylesheet" href="/static/css/andromeda_style.css">
+</head>
+<body>
+    <div class="space-background">
+        <div class="stars"></div>
+        <div class="nebula"></div>
+    </div>
+
+    <div class="game-container">
+        <!-- Header mit Navigation -->
+        <header class="game-header">
+            <div class="header-left">
+                <img src="/bilder3/Elara-Icon.png" alt="Elara" class="character-avatar">
+                <div class="mission-info">
+                    <h1>Mission Andromeda</h1>
+                    <div class="current-chapter">Kapitel <span id="current-chapter-num">1</span></div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="score">Punkte: <span id="score">0</span></div>
+                <button class="btn-secondary" onclick="showHelp()">Hilfe</button>
+                <button class="btn-secondary" onclick="goHome()">Startseite</button>
+            </div>
+        </header>
+
+        <!-- Header mit Spieler-Profil -->
+        <div class="game-header">
+            <div class="header-content">
+                <h2>Mission Andromeda - Das Echo der Zeit</h2>
+                <div class="player-profile-menu">
+                    <div class="profile-button" onclick="toggleProfileMenu()">
+                        <span class="profile-avatar">👤</span>
+                        <span id="player-name">Elara Renner</span>
+                        <span id="current-level">Level 1</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown" style="display: none;">
+                        <div class="profile-menu-item" onclick="showSkillTree()">
+                            <span class="menu-icon">🌟</span>
+                            SQL Skills
+                        </div>
+                        <div class="profile-menu-item" onclick="saveProgress()">
+                            <span class="menu-icon">💾</span>
+                            Spiel speichern
+                        </div>
+                        <div class="profile-menu-item" onclick="loadProgress()">
+                            <span class="menu-icon">📂</span>
+                            Fortschritt laden
+                        </div>
+                        <div class="profile-menu-item" onclick="showHandbook()">
+                            <span class="menu-icon">📖</span>
+                            Handbuch
+                        </div>
+                        <div class="profile-menu-item" onclick="showSettings()">
+                            <span class="menu-icon">⚙️</span>
+                            Einstellungen
+                        </div>
+                        <div class="profile-menu-item" onclick="confirmLogout()">
+                            <span class="menu-icon">🚪</span>
+                            Hauptmenü
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hauptspielbereich -->
+        <div class="game-main">
+            <!-- Story Panel -->
+            <div class="story-panel">
+                <div class="chapter-image">
+                    <img id="chapter-image" src="/bilder3/Kapitel1-1.png" alt="Kapitel Bild">
+                </div>
+                <div class="story-content">
+                    <h2 id="chapter-title">Ankunft in der Andromeda-Galaxis</h2>
+                    <div id="story-text" class="story-text">
+                        <p>Das Raumschiff "Zeitenwanderer" ist endlich in der Andromeda-Galaxis angekommen. Du bist Elara, die junge Astro-Archäologin, und deine Mission ist es, die Geheimnisse einer längst verschwundenen Zivilisation zu entschlüsseln.</p>
+                        <p>Vor dir liegt die Brücke des Schiffes mit ihren holographischen Displays. Die Crew wartet auf deine Befehle. Doch zuerst musst du die Bordcomputer mit SQL-Abfragen programmieren, um die Mission zu starten.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SQL Terminal -->
+            <div class="sql-terminal">
+                <div class="terminal-header">
+                    <div class="terminal-title">
+                        <span class="terminal-icon">⚡</span>
+                        Quantum-SQL Terminal
+                    </div>
+                    <div class="terminal-status" id="terminal-status">Bereit</div>
+                </div>
+                
+                <div class="terminal-body">
+                    <div class="query-section">
+                        <label for="sql-input">SQL-Abfrage eingeben:</label>
+                        <textarea id="sql-input" placeholder="SELECT * FROM crew WHERE rang = 'Kapitän';" rows="6"></textarea>
+                        <div class="terminal-buttons">
+                            <button class="btn-primary" id="run-sql">
+                                <span class="btn-icon">🚀</span>
+                                Abfrage ausführen
+                            </button>
+                            <button class="btn-secondary" id="clear-sql">Löschen</button>
+                            <button class="btn-help" id="show-hint">Tipp</button>
+                        </div>
+                    </div>
+
+                    <div class="results-section">
+                        <div class="results-header">
+                            <h3>Ergebnisse</h3>
+                            <div class="results-meta" id="results-meta"></div>
+                        </div>
+                        <div class="results-content" id="results-content">
+                            <div class="no-results">Noch keine Abfrage ausgeführt</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aufgaben Panel -->
+            <div class="task-panel">
+                <h3>Aktuelle Mission</h3>
+                <div id="task-description" class="task-description">
+                    Finde heraus, wer der Kapitän der Crew ist. Verwende eine SQL-Abfrage, um alle Crew-Mitglieder mit dem Rang "Kapitän" anzuzeigen.
+                </div>
+                
+                <div class="hint-section" id="hint-section" style="display: none;">
+                    <h4>💡 Tipp</h4>
+                    <div id="hint-text"></div>
+                </div>
+
+                <div class="available-tables">
+                    <h4>Verfügbare Tabellen</h4>
+                    <div class="table-list" id="table-list">
+                        <div class="table-item" onclick="showTableStructure('crew')">
+                            <span class="table-icon">👥</span>
+                            crew
+                        </div>
+                        <div class="table-item" onclick="showTableStructure('systeme')">
+                            <span class="table-icon">🛰️</span>
+                            systeme
+                        </div>
+                        <div class="table-item" onclick="showTableStructure('ressourcen')">
+                            <span class="table-icon">⚡</span>
+                            ressourcen
+                        </div>
+                        <div class="table-item" onclick="showTableStructure('planeten')">
+                            <span class="table-icon">🪐</span>
+                            planeten
+                        </div>
+                        <div class="table-item" onclick="showTableStructure('signale')">
+                            <span class="table-icon">📡</span>
+                            signale
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <!-- Tabellen-Buttons entfernt - sind auf der Startseite verfügbar -->
+        </div>
+
+        <!-- Navigation -->
+        <div class="game-navigation">
+            <button class="nav-btn" id="prev-btn" onclick="previousChapter()" disabled>
+                ← Vorheriges Kapitel
+            </button>
+            <div class="chapter-select">
+                <select id="chapter-select" onchange="jumpToChapter()">
+                    <option value="1">Kapitel 1: Ankunft</option>
+                    <option value="2">Kapitel 2: Erste Scans</option>
+                    <option value="3">Kapitel 3: Crew-Analyse</option>
+                    <!-- Weitere Kapitel werden dynamisch geladen -->
+                </select>
+            </div>
+            <button class="nav-btn" id="next-btn" onclick="nextChapter()" disabled>
+                Nächstes Kapitel →
+            </button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="help-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Hilfe & SQL-Referenz</h2>
+                <button class="modal-close" onclick="closeModal('help-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h3>Grundlegende SQL-Befehle</h3>
+                    <div class="sql-reference">
+                        <div class="sql-command">
+                            <code>SELECT spalte FROM tabelle;</code>
+                            <p>Wählt Daten aus einer Tabelle aus</p>
+                        </div>
+                        <div class="sql-command">
+                            <code>WHERE bedingung</code>
+                            <p>Filtert Ergebnisse nach einer Bedingung</p>
+                        </div>
+                        <div class="sql-command">
+                            <code>ORDER BY spalte</code>
+                            <p>Sortiert die Ergebnisse</p>
+                        </div>
+                        <div class="sql-command">
+                            <code>COUNT(*)</code>
+                            <p>Zählt die Anzahl der Zeilen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="table-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="table-modal-title">Tabellenstruktur</h2>
+                <button class="modal-close" onclick="closeModal('table-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="table-structure"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Neues Tabellen-Struktur Modal -->
+    <div id="tableStructureModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTableTitle">Tabellenstruktur</h2>
+                <button class="modal-close" onclick="closeTableStructureModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalTableContent">
+                    <!-- Hier wird der Tabelleninhalt dynamisch eingefügt -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal" style="display: none;">
+        <div class="modal-content success">
+            <div class="modal-header">
+                <h2>Mission erfolgreich! 🚀</h2>
+                <button class="modal-close" onclick="closeModal('success-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="success-message"></div>
+                <div class="success-buttons">
+                    <button class="btn-primary" onclick="nextChapter(); closeModal('success-modal');">
+                        Nächstes Kapitel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/andromeda_game.js"></script>
+</body>
+</html>

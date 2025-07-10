@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maja & Sophie: Abenteuer im SQL-Wald</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌸 Maja & Sophie: Abenteuer im SQL-Wald 🧙‍♀️</h1>
+            <p class="subtitle">Ein magisches SQL-Abenteuer mit 40 Kapiteln voller Rätsel und Magie</p>
+        </header>
+
+        <div class="main-content">
+            <div class="story-intro">
+                <div class="story-card">
+                    <h2>🍃 Das Abenteuer beginnt...</h2>
+                    <p>
+                        An einem sonnigen Nachmittag entdecken die besten Freundinnen Maja und Sophie 
+                        eine alte Pergamentrolle in einer Eiche im verwunschenen Fliederwald. 
+                        Auf der Karte ist ein Pfad zu einem Stern gezeichnet, mit den Worten: 
+                        <em>"Wo die Logik spricht, das Dunkel bricht."</em>
+                    </p>
+                    <p>
+                        Begleite Maja und Sophie auf ihrer magischen Reise durch den verzauberten Wald,
+                        wo sie der quirligen Hexe Wibilia Wackelzahn begegnen und die mächtige Sprache
+                        SQL erlernen, um die Geheimnisse des Waldes zu lüften!
+                    </p>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>📚 Was du lernst</h3>
+                        <ul>
+                            <li>SELECT, WHERE, ORDER BY</li>
+                            <li>JOIN und Subqueries</li>
+                            <li>Aggregatfunktionen</li>
+                            <li>INSERT, UPDATE, DELETE</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>🎯 Spieldetails</h3>
+                        <ul>
+                            <li><strong>40 Kapitel</strong> voller Abenteuer</li>
+                            <li><strong>Schwierigkeit:</strong> ⭐⭐⭐ Fortgeschritten</li>
+                            <li><strong>Zielgruppe:</strong> Adventure-Fans</li>
+                            <li><strong>Dauer:</strong> 3-5 Stunden</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-features">
+                <h3>✨ Besondere Features</h3>
+                <div class="features-grid">
+                    <div class="feature">
+                        <span class="feature-icon">🎨</span>
+                        <span>Pixel-Art Atmosphäre</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🧩</span>
+                        <span>Multiple Lösungswege</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🏆</span>
+                        <span>Zertifikat am Ende</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">💡</span>
+                        <span>Intelligente Hinweise</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="start-section">
+                <button class="start-button" onclick="startGame()">
+                    🌟 Abenteuer beginnen 🌟
+                </button>
+                <p class="start-hint">
+                    Bereit für ein magisches SQL-Abenteuer? Klicke oben, um deine Reise zu starten!
+                </p>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Ein interaktives SQL-Lernspiel • Schwierigkeit: Fortgeschritten • 40 Kapitel</p>
+            <p><a href="/">← Zurück zum Hauptmenü</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

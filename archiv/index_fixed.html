@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Adventure - Die Hexe im verzauberten Wald</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Titelbild Section -->
+        <div class="title-section">
+            <img src="/Bilder/Titel.png" alt="SQL Adventure Titel" class="title-image">
+        </div>
+        
+        <header class="hero">
+            <h1>🌲 Maja & Sophie: Abenteuer im SQL-Wald 🧙‍♀️</h1>
+            <h2>Ein Point-and-Click Adventure mit SQL-Rätseln</h2>
+            <p class="subtitle">Begleite die beiden Freundinnen auf ihrer magischen Reise!</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="story-intro">
+                <div class="story-card">
+                    <h3>🗺️ Das Abenteuer beginnt...</h3>
+                    <p>
+                        An einem sonnigen Nachmittag entdecken die besten Freundinnen <strong>Maja und Sophie</strong> 
+                        eine alte Pergamentrolle in einer Eiche im verwunschenen Fliederwald. 
+                        Auf der Karte ist ein Pfad zu einem Stern gezeichnet, mit den rätselhaften Worten: 
+                        <em>"Wo die Logik spricht, das Dunkel bricht."</em>
+                    </p>
+                    <p>
+                        Der Pfad führt sie zu einem <strong>Orakel-Kristall</strong>, der nur durch die uralte 
+                        Sprache SQL erweckt werden kann. Zusammen mit der schrulligen Hexe 
+                        <strong>Wibilia Wackelzahn</strong> müssen sie 40 aufregende Rätsel lösen!
+                    </p>
+                    <div class="characters">
+                        <div class="character-preview">
+                            <img src="/Bilder/Maja.png" alt="Maja" class="character-image">
+                            <div class="char-info">
+                                <strong>Maja</strong><br>
+                                <small>Die Mutige</small>
+                            </div>
+                        </div>
+                        <div class="character-preview">
+                            <img src="/Bilder/Sophie.png" alt="Sophie" class="character-image">
+                            <div class="char-info">
+                                <strong>Sophie</strong><br>
+                                <small>Die Kluge mit Zöpfen</small>
+                            </div>
+                        </div>
+                        <div class="character-preview">
+                            <img src="/Bilder/Wibilia.png" alt="Wibilia" class="character-image">
+                            <div class="char-info">
+                                <strong>Wibilia</strong><br>
+                                <small>Die quirlige Hexe</small>
+                            </div>
+                        </div>
+                        <div class="character-preview">
+                            <img src="/Bilder/Orakelkristall.png" alt="Orakel-Kristall" class="character-image">
+                            <div class="char-info">
+                                <strong>Orakel-Kristall</strong><br>
+                                <small>Das Ziel der Reise</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="adventure-chapters">
+                    <h3>🎭 Die 5 großen Abenteuer</h3>
+                    <div class="chapters-grid">
+                        <div class="chapter-card">
+                            <span class="chapter-emoji">🗺️</span>
+                            <h4>Teil 1: Die Grundlagen</h4>
+                            <p>SELECT, WHERE, AND, OR - Die ersten Zauber</p>
+                            <small>Kapitel 1-15</small>
+                        </div>
+                        <div class="chapter-card">
+                            <span class="chapter-emoji">🔢</span>
+                            <h4>Teil 2: Die Zusammenfassung</h4>
+                            <p>COUNT, SUM, AVG - Magische Berechnungen</p>
+                            <small>Kapitel 16-23</small>
+                        </div>
+                        <div class="chapter-card">
+                            <span class="chapter-emoji">🔗</span>
+                            <h4>Teil 3: Die Verbindungen</h4>
+                            <p>JOIN, UNION - Welten verknüpfen</p>
+                            <small>Kapitel 24-30</small>
+                        </div>
+                        <div class="chapter-card">
+                            <span class="chapter-emoji">🧠</span>
+                            <h4>Teil 4: Die Meisterschaft</h4>
+                            <p>Subqueries, CASE - Fortgeschrittene Logik</p>
+                            <small>Kapitel 31-37</small>
+                        </div>
+                        <div class="chapter-card">
+                            <span class="chapter-emoji">⚡</span>
+                            <h4>Teil 5: Die Verwandlung</h4>
+                            <p>INSERT, UPDATE, DELETE - Die Welt verändern</p>
+                            <small>Kapitel 38-40</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="adventure-preview">
+                    <h3>🖼️ Einblick ins Abenteuer</h3>
+                    <div class="preview-gallery">
+                        <div class="preview-image">
+                            <img src="/Bilder/Bild1.png" alt="Die geheimnisvolle Karte" onclick="showPreview(this)">
+                            <div class="preview-caption">Die geheimnisvolle Karte</div>
+                        </div>
+                        <div class="preview-image">
+                            <img src="/Bilder/Bild3.png" alt="Wibilia Wackelzahn" onclick="showPreview(this)">
+                            <div class="preview-caption">Wibilia Wackelzahn</div>
+                        </div>
+                        <div class="preview-image">
+                            <img src="/Bilder/Bild7.png" alt="Magische Kräuter" onclick="showPreview(this)">
+                            <div class="preview-caption">Magische Kräuter sammeln</div>
+                        </div>
+                        <div class="preview-image">
+                            <img src="/Bilder/Bild12.png" alt="Waldabenteuer" onclick="showPreview(this)">
+                            <div class="preview-caption">Tief im Wald</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h4>40 Abenteuerliche Kapitel</h4>
+                        <p>Lerne SQL durch eine spannende Geschichte mit Point-and-Click Gameplay</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✨</div>
+                        <h4>Magische Belohnungen</h4>
+                        <p>Sammle Zauberpunkte und erhalte am Ende ein persönliches Zertifikat</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h4>Interaktive Welt</h4>
+                        <p>Erkunde den verzauberten Wald mit wunderschönen Bildern und Charakteren</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <h4>Hilfe & Tipps</h4>
+                        <p>Stecke nie fest mit Hinweisen, Beispielen und schrittweisen Lösungen</p>
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <div class="feature">
+                        <span class="emoji">🎯</span>
+                        <h4>Multiple Lösungen</h4>
+                        <p>Jede richtige Lösung zählt - sei kreativ wie Maja!</p>
+                    </div>
+                    <div class="feature">
+                        <span class="emoji">📚</span>
+                        <h4>Schritt für Schritt</h4>
+                        <p>Von einfach bis fortgeschritten - wie Sophie es mag</p>
+                    </div>
+                    <div class="feature">
+                        <span class="emoji">🏆</span>
+                        <h4>Sofortiges Feedback</h4>
+                        <p>Der Orakel-Kristall hilft dir bei jedem Schritt</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="start-section">
+                <a href="{{ url_for('game') }}" class="start-btn">
+                    🌟 Abenteuer beginnen! 🌟
+                </a>
+                <p class="game-info">
+                    <strong>Lernziele:</strong> SELECT, WHERE, JOIN, GROUP BY, INSERT, UPDATE, DELETE und vieles mehr!<br>
+                    <strong>Altersempfehlung:</strong> 8+ Jahre | <strong>Dauer:</strong> 2-4 Stunden
+                </p>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="/game" class="btn btn-primary">
+                    <img src="/Bilder/Start-Icon.png" alt="Start" class="button-icon">
+                    Adventure starten
+                </a>
+                <button class="btn btn-secondary" onclick="showInstructions()">
+                    <img src="/Bilder/Hilfe-Icon.png" alt="Hilfe" class="button-icon">
+                    Anleitung
+                </button>
+                <button class="btn btn-info" onclick="showDatabase()">
+                    <img src="/Bilder/Tabelle.png" alt="Datenbank" class="button-icon">
+                    Datenbank ansehen
+                </button>
+                <button class="btn btn-tutorial" onclick="showSQLTutorial()">
+                    <img src="/Bilder/SELECT.png" alt="SQL Tutorial" class="button-icon">
+                    SQL Tutorial
+                </button>
+            </div>
+        </main>
+        
+        <!-- Instructions Modal -->
+        <div id="instructionsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="hideInstructions()">&times;</span>
+                <h3>🎮 Spielanleitung</h3>
+                <div class="instructions">
+                    <h4>Wie funktioniert das Spiel?</h4>
+                    <ol>
+                        <li><strong>Lese die Geschichte:</strong> Jedes Kapitel erzählt ein Stück der Geschichte</li>
+                        <li><strong>Löse die Aufgaben:</strong> Schreibe SQL-Abfragen um die Rätsel zu lösen</li>
+                        <li><strong>Experimentiere:</strong> Es gibt oft mehrere richtige Lösungen!</li>
+                        <li><strong>Erhalte Hilfe:</strong> Nutze die Hints wenn du nicht weiterkommst</li>
+                    </ol>
+                    
+                    <h4>SQL-Grundlagen für Anfänger:</h4>
+                    <div class="sql-basics">
+                        <code>SELECT name FROM kinder;</code> - Zeigt alle Namen aus der Tabelle "kinder"<br>
+                        <code>SELECT * FROM orte;</code> - Zeigt alle Spalten aus der Tabelle "orte"<br>
+                        <code>SELECT name FROM kinder WHERE alter > 12;</code> - Filtert nach Bedingungen
+                    </div>
+                    
+                    <h4>Verfügbare Tabellen im SQL-Wald:</h4>
+                    <div class="tables-preview">
+                        <div class="table-preview">
+                            <strong>orte</strong> - Magische Orte im Wald<br>
+                            <small>id, name, symbol_auf_karte, beschreibung</small>
+                        </div>
+                        <div class="table-preview">
+                            <strong>flora</strong> - Pflanzen und Kräuter<br>
+                            <small>pflanzenname, typ, farbe, standort</small>
+                        </div>
+                        <div class="table-preview">
+                            <strong>kreaturen</strong> - Waldtiere und Fabelwesen<br>
+                            <small>name, gattung, alter, region</small>
+                        </div>
+                        <div class="table-preview">
+                            <strong>zutatenlager</strong> - Wibilias Zutaten<br>
+                            <small>zutat, lagerort_typ, lagerort_name</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Image Preview Modal -->
+        <div id="imagePreviewModal" class="modal">
+            <div class="modal-content image-modal">
+                <span class="close" onclick="hideImagePreview()">&times;</span>
+                <img id="previewImage" src="" alt="">
+                <div id="previewCaption"></div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>💝 Erstellt mit Liebe für junge SQL-Abenteurer | © 2024 SQL Adventure</p>
+        </footer>
+    </div>
+    
+    <script>
+        function showInstructions() {
+            document.getElementById('instructionsModal').style.display = 'block';
+        }
+        
+        function hideInstructions() {
+            document.getElementById('instructionsModal').style.display = 'none';
+        }
+        
+        function showPreview(img) {
+            document.getElementById('imagePreviewModal').style.display = 'block';
+            document.getElementById('previewImage').src = img.src;
+            document.getElementById('previewCaption').textContent = img.alt;
+        }
+        
+        function hideImagePreview() {
+            document.getElementById('imagePreviewModal').style.display = 'none';
+        }
+        
+        function showDatabase() {
+            // Öffne eine neue Seite mit der Datenbankübersicht
+            window.open('/api/tables', '_blank');
+        }
+        
+        function showSQLTutorial() {
+            alert('📚 SQL-Tutorial:\n\n• SELECT - Daten auswählen\n• FROM - Aus welcher Tabelle\n• WHERE - Bedingungen setzen\n• AND/OR - Mehrere Bedingungen\n• JOIN - Tabellen verbinden\n\nStarte das Spiel für interaktive Lektionen!');
+        }
+        
+        // Schließe Modal beim Klick außerhalb
+        window.onclick = function(event) {
+            const instructionsModal = document.getElementById('instructionsModal');
+            const imageModal = document.getElementById('imagePreviewModal');
+            
+            if (event.target == instructionsModal) {
+                instructionsModal.style.display = 'none';
+            }
+            if (event.target == imageModal) {
+                imageModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

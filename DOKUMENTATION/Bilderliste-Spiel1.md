@@ -1,0 +1,54 @@
+Dateinamen für die Spiel-Bilder
+Besondere Bilder:
+
+Titelbild.jpg
+Abschiedsbild.jpg
+Kapitel 1 - 10:
+
+Kapitel_01_Die_geheimnisvolle_Karte.jpg
+Kapitel_02_Ein_Blick_auf_das_Ganze.jpg
+Kapitel_03_Wibilias_erste_Pruefung.jpg
+Kapitel_04_Die_doppelte_Bedingung.jpg
+Kapitel_05_Entweder_oder.jpg
+Kapitel_06_Die_Suche_nach_besonderen_Beeren.jpg
+Kapitel_07_Was_wir_nicht_brauchen.jpg
+Kapitel_08_Die_Pilze_des_Nebeltals.jpg
+Kapitel_09_Das_Fluestern_im_Wind.jpg
+Kapitel_10_Die_vergessenen_Ruinen.jpg
+Kapitel 11 - 20:
+11. Kapitel_11_Die_aktiven_Waechter.jpg
+12. Kapitel_12_Die_Vielfalt_der_Blumen.jpg
+13. Kapitel_13_Die_schnellsten_Wichtel.jpg
+14. Kapitel_14_Die_aeltesten_Baeume.jpg
+15. Kapitel_15_Nur_die_Top_3.jpg
+16. Kapitel_16_Die_Inventur_der_Zaubersteine.jpg
+17. Kapitel_17_Die_Zaehlung_der_leuchtenden_Pilze.jpg
+18. Kapitel_18_Die_magische_Energie.jpg
+19. Kapitel_19_Das_Durchschnittsalter_der_Waldgeister.jpg
+20. Kapitel_20_Der_kleinste_Edelstein.jpg
+
+Kapitel 21 - 30:
+21. Kapitel_21_Der_hoechste_Wasserfall.jpg
+22. Kapitel_22_Die_Kreaturen_nach_Gattung.jpg
+23. Kapitel_23_Die_ertragreichen_Regionen.jpg
+24. Kapitel_24_Wer_isst_was.jpg
+25. Kapitel_25_Alle_Gnome_und_ihre_Werkzeuge.jpg
+26. Kapitel_26_Alle_Traenke_und_ihre_Brauer.jpg
+27. Kapitel_27_Das_grosse_Festmahl.jpg
+28. Kapitel_28_Die_chaotische_Magie.jpg
+29. Kapitel_29_Die_Verbindung_ueber_den_Namen.jpg
+30. Kapitel_30_Die_explizite_Verbindung.jpg
+
+Kapitel 31 - 40:
+31. Kapitel_31_Die_ueberdurchschnittlich_alten_Kreaturen.jpg
+32. Kapitel_32_Eine_temporaere_Sicht.jpg
+33. Kapitel_33_Logik_im_Ergebnis.jpg
+34. Kapitel_34_Alle_magischen_Dinge.jpg
+35. Kapitel_35_Die_komplette_Inventur_mit_Duplikaten.jpg
+36. Kapitel_36_Was_haben_sie_gemeinsam.jpg
+37. Kapitel_37_Was_ist_einzigartig.jpg
+38. Kapitel_38_Die_Geburt_einer_neuen_Blume.jpg
+39. Kapitel_39_Die_Heilung_des_verfluchten_Golems.jpg
+40. Kapitel_40_Das_Loeschen_des_Leidens.jpg
+
+Viel Erfolg beim Organisieren deiner Bilder!

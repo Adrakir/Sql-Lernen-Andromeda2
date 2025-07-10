@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maja & Sophie: SQL-Abenteuer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="game-body">
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1>🌸 Maja & Sophie im SQL-Wald 🧙‍♀️</h1>
+            </div>
+            <div class="header-right">
+                <div class="progress-container">
+                    <span class="progress-text">Kapitel <span id="current-chapter">1</span> von 40</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="saveGame()">💾 Speichern</button>
+                    <button class="control-btn" onclick="loadGame()">📁 Laden</button>
+                    <button class="control-btn" onclick="showHelp()">❓ Hilfe</button>
+                    <button class="control-btn" onclick="goHome()">🏠 Hauptmenü</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="game-main">
+            <!-- Story Panel -->
+            <div class="story-panel">
+                <div class="story-header">
+                    <h2 id="chapter-title">Kapitel wird geladen...</h2>
+                    <div class="sql-concept" id="sql-concept"></div>
+                </div>
+                
+                <div class="story-content">
+                    <div class="story-image-container">
+                        <img id="story-image" src="" alt="Story Bild" class="story-image" />
+                    </div>
+                    <div class="story-text" id="story-text">
+                        Die Geschichte wird geladen...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Panel -->
+            <div class="task-panel">
+                <div class="task-header">
+                    <h3>🎯 Deine Aufgabe</h3>
+                    <div class="task-controls">
+                        <button class="task-btn" onclick="showHint()">💡 Tipp</button>
+                        <button class="task-btn" onclick="showSolution()">🔍 Lösung</button>
+                    </div>
+                </div>
+                
+                <div class="task-content">
+                    <div class="task-description" id="task-description">
+                        Die Aufgabe wird geladen...
+                    </div>
+                    
+                    <div class="sql-input-section">
+                        <label for="sql-input">🔮 Deine SQL-Abfrage:</label>
+                        <textarea id="sql-input" class="sql-input" placeholder="Gib hier deine SQL-Abfrage ein..."></textarea>
+                        <div class="input-controls">
+                            <button class="execute-btn" onclick="executeQuery()">⚡ Abfrage ausführen</button>
+                            <button class="clear-btn" onclick="clearInput()">🗑️ Löschen</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel">
+                <div class="results-header">
+                    <h3>📊 Ergebnis</h3>
+                    <div class="result-status" id="result-status"></div>
+                </div>
+                <div class="results-content" id="results-content">
+                    Führe eine Abfrage aus, um Ergebnisse zu sehen...
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn prev-btn" id="prev-btn" onclick="previousChapter()" disabled>
+                ← Vorheriges Kapitel
+            </button>
+            <button class="nav-btn next-btn" id="next-btn" onclick="nextChapter()" disabled>
+                Nächstes Kapitel →
+            </button>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="hint-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('hint-modal')">&times;</span>
+            <h3>💡 Tipp</h3>
+            <div id="hint-content"></div>
+        </div>
+    </div>
+
+    <div id="solution-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('solution-modal')">&times;</span>
+            <h3>🔍 Lösung</h3>
+            <div id="solution-content"></div>
+        </div>
+    </div>
+
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('help-modal')">&times;</span>
+            <h3>❓ SQL-Hilfe</h3>
+            <div class="help-content">
+                <h4>Grundlegende SQL-Befehle:</h4>
+                <ul>
+                    <li><strong>SELECT spalte FROM tabelle</strong> - Daten aus einer Tabelle auswählen</li>
+                    <li><strong>WHERE bedingung</strong> - Daten nach Bedingungen filtern</li>
+                    <li><strong>ORDER BY spalte</strong> - Ergebnisse sortieren</li>
+                    <li><strong>JOIN</strong> - Tabellen verknüpfen</li>
+                    <li><strong>COUNT(), SUM(), AVG()</strong> - Aggregatfunktionen</li>
+                </ul>
+                <h4>Tipps:</h4>
+                <ul>
+                    <li>SQL-Befehle sind nicht case-sensitive</li>
+                    <li>Strings müssen in 'Anführungszeichen' stehen</li>
+                    <li>Nutze die Tipp-Funktion, wenn du nicht weiterkommst!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
