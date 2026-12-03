@@ -383,7 +383,7 @@
                     <div class="columns-title">📋 Spalten:</div>
                     <div class="columns-list">
                         {% for spalte in tabelle_info.spalten %}
-                        <span class="column-tag">{{ spalte.name }} ({{ spalte.type }})</span>
+                        <span class="column-tag">{{ spalte.name }} ({{ spalte.type or 'Typ nicht angegeben' }})</span>
                         {% endfor %}
                     </div>
                 </div>

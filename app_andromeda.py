@@ -1107,6 +1107,7 @@ def datenbank_explorer():
         SELECT name FROM sqlite_master 
         WHERE type='table' 
         AND name NOT IN ('spieler_fortschritt', 'kapitel')
+        AND name NOT LIKE 'sqlite_%'
         ORDER BY name
     """)
     

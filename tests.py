@@ -76,6 +76,25 @@ class TestSeitenAufrufbar(AndromedaTestBasis):
         self.assertEqual(self.client.get('/kapitel/99').status_code, 404)
 
 
+class TestDatenbankExplorer(AndromedaTestBasis):
+    def test_blendet_interne_sqlite_tabellen_aus(self):
+        response = self.client.get('/datenbank_explorer')
+        self.assertEqual(response.status_code, 200)
+        html = response.get_data(as_text=True)
+        self.assertIn('system_logs', html)
+        self.assertNotIn('sqlite_sequence', html)
+
+    def test_zeigt_fallback_fuer_spalten_ohne_typ(self):
+        conn = app_andromeda.get_db()
+        conn.execute('CREATE TABLE explorer_typ_test (wert)')
+        conn.commit()
+        conn.close()
+
+        html = self.client.get('/datenbank_explorer').get_data(as_text=True)
+        self.assertIn('wert (Typ nicht angegeben)', html)
+        self.assertNotIn('wert ()', html)
+
+
 class TestKapitelSperre(AndromedaTestBasis):
     def test_gesperrtes_kapitel_leitet_um(self):
         response = self.client.get('/kapitel/5')
