@@ -1,0 +1,57 @@
+# Git-Dateien ignorieren
+.git
+.gitignore
+
+# Python-Cache ignorieren
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE-Dateien
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS-Dateien
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Dokumentation (nicht für Container benötigt)
+*.md
+!README.md
+
+# Archiv-Verzeichnis
+archiv/
+
+# Alte/aussortierte Dateien
+old/
+
+# Docker-Export-Artefakte
+*.tar
+
+# Nicht benötigte Bilder-Verzeichnisse (falls vorhanden)
+Bilder2/
+
+# Lokale Datenbanken (Container erstellt seine eigene im Volume)
+*.db
+
+# Build-Artefakte
+dist/
+build/
+*.egg-info/
+
+# Docker-Dateien (um Rekursion zu vermeiden)
+Dockerfile
+.dockerignore

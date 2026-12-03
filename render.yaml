@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mission-andromeda
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app_andromeda.py
+    healthCheckPath: /
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_RUN_HOST
+        value: 0.0.0.0
+      - key: ANDROMEDA_DB
+        value: /tmp/andromeda.db
+      - key: SECRET_KEY
+        generateValue: true

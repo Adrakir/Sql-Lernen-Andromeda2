@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapitel {{ kapitel.nummer }}: {{ kapitel.titel }} - Mission Andromeda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #00ff41;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            background: rgba(0, 255, 65, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #00ff41;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .chapter-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #00ff41;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.2rem;
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .difficulty-1 {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+        }
+
+        .difficulty-2 {
+            background: rgba(255, 165, 0, 0.2);
+            border: 1px solid #ffa500;
+            color: #ffa500;
+        }
+
+        .difficulty-3 {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            color: #ff0000;
+        }
+
+        .game-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .story-panel, .code-panel {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .story-panel h3, .code-panel h3 {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #00ffff;
+            padding-bottom: 10px;
+        }
+
+        .story-image {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #00ff41;
+            margin-bottom: 20px;
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ffffff;
+            margin-bottom: 20px;
+            background: rgba(0, 255, 65, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #00ff41;
+        }
+
+        .task-description {
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .task-description h4 {
+            color: #00ffff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .task-description p {
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .sql-editor {
+            width: 100%;
+            height: 200px;
+            background: #1e1e1e;
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #00ff41;
+            resize: vertical;
+            outline: none;
+        }
+
+        .sql-editor:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .sql-editor::placeholder {
+            color: #666;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #00ff41, #00ffff);
+            color: #0f0f23;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 65, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #666, #888);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(136, 136, 136, 0.4);
+        }
+
+        .btn-help {
+            background: linear-gradient(45deg, #ffa500, #ffff00);
+            color: #0f0f23;
+        }
+
+        .btn-help:hover {
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.4);
+        }
+
+        .results-panel {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .results-panel h3 {
+            color: #00ffff;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .results-table th,
+        .results-table td {
+            border: 1px solid #00ff41;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .results-table th {
+            background: rgba(0, 255, 65, 0.2);
+            color: #00ff41;
+            font-weight: bold;
+        }
+
+        .results-table td {
+            background: rgba(0, 0, 0, 0.5);
+            color: #ffffff;
+        }
+
+        .results-table tr:hover td {
+            background: rgba(0, 255, 65, 0.1);
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .message.success {
+            background: rgba(0, 255, 0, 0.2);
+            border: 2px solid #00ff00;
+            color: #00ff00;
+        }
+
+        .message.error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            color: #ff0000;
+        }
+
+        .message.warning {
+            background: rgba(255, 165, 0, 0.2);
+            border: 2px solid #ffa500;
+            color: #ffa500;
+        }
+
+        .help-panel {
+            background: rgba(255, 165, 0, 0.1);
+            border: 2px solid #ffa500;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .help-panel h4 {
+            color: #ffa500;
+            margin-bottom: 15px;
+        }
+
+        .help-panel p {
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            border: 1px solid #00ff41;
+        }
+
+        .player-info {
+            color: #00ffff;
+            font-size: 1rem;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #00ffff;
+            font-size: 1.2rem;
+            margin: 20px 0;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00ffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 1024px) {
+            .game-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chapter-title {
+                font-size: 1.8rem;
+            }
+            
+            .button-group {
+                justify-content: center;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="chapter-title">Kapitel {{ kapitel.nummer }}: {{ kapitel.titel }}</h1>
+            <p class="chapter-subtitle">{{ kapitel.beschreibung }}</p>
+            <div class="difficulty difficulty-{{ kapitel.schwierigkeit }}">
+                Schwierigkeit: 
+                {% if kapitel.schwierigkeit == 1 %}Anfänger
+                {% elif kapitel.schwierigkeit == 2 %}Fortgeschritten
+                {% else %}Experte
+                {% endif %}
+            </div>
+            <div style="margin-top: 10px; color: #00ffff; font-weight: bold;">
+                SQL-Technik: {{ kapitel.sql_technik }}
+            </div>
+            {% if dev_mode %}
+            <div style="margin-top: 10px; color: #ffaa00; font-weight: bold; border: 1px dashed #ffaa00; display: inline-block; padding: 4px 12px; border-radius: 6px;">
+                🛠️ Entwicklermodus - alle Kapitel freigeschaltet
+            </div>
+            {% endif %}
+        </header>
+
+        <div class="game-layout">
+            <div class="story-panel">
+                <h3>📖 Story</h3>
+                {% if kapitel.bild_pfad %}
+                <img src="{{ url_for('static', filename=kapitel.bild_pfad) }}" alt="Kapitel {{ kapitel.nummer }}" class="story-image" onerror="this.style.display='none'">
+                {% endif %}
+                <div class="story-text">
+                    {{ kapitel.story }}
+                </div>
+                
+                <div class="task-description">
+                    <h4>🎯 Deine Aufgabe:</h4>
+                    <p>{{ kapitel.aufgabe }}</p>
+                </div>
+            </div>
+
+            <div class="code-panel">
+                <h3>💻 SQL-Terminal</h3>
+                <textarea id="sqlEditor" class="sql-editor" placeholder="-- Gib hier deine SQL-Abfrage ein...
+-- Beispiel: SELECT * FROM table_name;"></textarea>
+                
+                <div class="button-group">
+                    <button class="btn" onclick="executeSQL()">🚀 Abfrage ausführen</button>
+                    <button class="btn btn-help" onclick="toggleHelp()">💡 Hilfe</button>
+                    <button class="btn btn-help" id="solutionBtn" onclick="showSolution()" style="display: none;">🔓 Lösung anzeigen</button>
+                    <button class="btn btn-secondary" onclick="clearEditor()">🗑️ Löschen</button>
+                </div>
+                
+                <div class="help-panel" id="helpPanel">
+                    <h4>💡 Hilfe</h4>
+                    <p id="helpText">Lade Hilfe...</p>
+                </div>
+                
+                <div class="help-panel" id="solutionPanel" style="display: none;">
+                    <h4>🔓 Musterlösung</h4>
+                    <pre id="solutionText" style="white-space: pre-wrap; word-break: break-word; color: #00ff88;"></pre>
+                </div>
+                
+                <div class="loading" id="loading">Führe SQL-Abfrage aus...</div>
+                
+                <div id="messageArea"></div>
+            </div>
+        </div>
+
+        <div class="results-panel" id="resultsPanel" style="display: none;">
+            <h3>📊 Abfrage-Ergebnisse</h3>
+            <div id="resultsContent"></div>
+        </div>
+
+        <nav class="navigation">
+            <div class="player-info">
+                {% if spieler %}
+                Spieler: {{ spieler.spieler_name }} | 
+                Punkte: {{ spieler.punkte }} | 
+                Fortschritt: {{ spieler.aktuelles_kapitel }}/30
+                {% endif %}
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goHome()">🏠 Hauptmenü</button>
+                <button class="btn btn-secondary" onclick="showDatabaseExplorer()">🔍 Datenbank</button>
+                {% if kapitel.nummer > 1 %}
+                <button class="btn btn-secondary" onclick="previousChapter()">⬅️ Vorheriges</button>
+                {% endif %}
+                {% if kapitel.nummer < max_kapitel %}
+                <button class="btn" onclick="nextChapter()">➡️ Nächstes</button>
+                {% endif %}
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        const currentChapter = {{ kapitel.nummer }};
+        const devMode = {{ 'true' if dev_mode else 'false' }};
+        
+        // Im Entwicklermodus ist die Lösung sofort einsehbar
+        document.addEventListener('DOMContentLoaded', function() {
+            if (devMode) {
+                document.getElementById('solutionBtn').style.display = 'inline-block';
+            }
+        });
+        
+        // Sternenfeld erzeugen
+        function createStarField() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 100;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // SQL-Abfrage ausführen
+        function executeSQL() {
+            const sqlQuery = document.getElementById('sqlEditor').value.trim();
+            const loading = document.getElementById('loading');
+            const messageArea = document.getElementById('messageArea');
+            const resultsPanel = document.getElementById('resultsPanel');
+            
+            if (!sqlQuery) {
+                showMessage('Bitte gib eine SQL-Abfrage ein!', 'error');
+                return;
+            }
+            
+            loading.style.display = 'block';
+            messageArea.innerHTML = '';
+            resultsPanel.style.display = 'none';
+            
+            fetch('/execute_sql', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    sql_query: sqlQuery,
+                    kapitel_nr: currentChapter
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                loading.style.display = 'none';
+                
+                if (data.success) {
+                    if (data.correct) {
+                        showMessage('🎉 ' + data.message, 'success');
+                        // Bei erfolgreicher Lösung nach kurzer Verzögerung zum nächsten Kapitel
+                        if (currentChapter < 30) {
+                            setTimeout(() => {
+                                if (confirm('Glückwunsch! Möchtest du zum nächsten Kapitel?')) {
+                                    nextChapter();
+                                }
+                            }, 2000);
+                        }
+                    } else {
+                        showMessage('❌ ' + data.message, 'warning');
+                        // Nach genug Fehlversuchen: Lösung-Button einblenden
+                        if (data.loesung_verfuegbar) {
+                            document.getElementById('solutionBtn').style.display = 'inline-block';
+                        }
+                    }
+                    
+                    // Ergebnisse anzeigen
+                    if (data.results && data.results.length > 0) {
+                        displayResults(data.results, data.columns);
+                    }
+                } else {
+                    showMessage('Fehler: ' + data.error, 'error');
+                }
+            })
+            .catch(err => {
+                loading.style.display = 'none';
+                showMessage('Verbindungsfehler: ' + err.message, 'error');
+            });
+        }
+
+        // Ergebnisse anzeigen
+        function displayResults(results, columns) {
+            const resultsPanel = document.getElementById('resultsPanel');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            if (results.length === 0) {
+                resultsContent.innerHTML = '<p style="color: #00ffff;">Keine Ergebnisse gefunden.</p>';
+            } else {
+                let tableHTML = '<table class="results-table"><thead><tr>';
+                
+                // Spaltenüberschriften
+                columns.forEach(col => {
+                    tableHTML += `<th>${col}</th>`;
+                });
+                tableHTML += '</tr></thead><tbody>';
+                
+                // Datenzeilen
+                results.forEach(row => {
+                    tableHTML += '<tr>';
+                    columns.forEach(col => {
+                        tableHTML += `<td>${row[col] !== null ? row[col] : 'NULL'}</td>`;
+                    });
+                    tableHTML += '</tr>';
+                });
+                
+                tableHTML += '</tbody></table>';
+                resultsContent.innerHTML = tableHTML;
+            }
+            
+            resultsPanel.style.display = 'block';
+        }
+
+        // Nachricht anzeigen
+        function showMessage(message, type) {
+            const messageArea = document.getElementById('messageArea');
+            messageArea.innerHTML = `<div class="message ${type}">${message}</div>`;
+        }
+
+        // Hilfe ein/ausblenden
+        function toggleHelp() {
+            const helpPanel = document.getElementById('helpPanel');
+            const helpText = document.getElementById('helpText');
+            
+            if (helpPanel.style.display === 'none' || helpPanel.style.display === '') {
+                // Hilfe laden
+                fetch(`/get_help/${currentChapter}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        helpText.textContent = data.help;
+                        helpPanel.style.display = 'block';
+                    } else {
+                        helpText.textContent = 'Hilfe nicht verfügbar.';
+                        helpPanel.style.display = 'block';
+                    }
+                })
+                .catch(err => {
+                    helpText.textContent = 'Fehler beim Laden der Hilfe.';
+                    helpPanel.style.display = 'block';
+                });
+            } else {
+                helpPanel.style.display = 'none';
+            }
+        }
+
+        // Musterlösung anzeigen (nach Fehlversuchen oder im Entwicklermodus)
+        function showSolution() {
+            const solutionPanel = document.getElementById('solutionPanel');
+            const solutionText = document.getElementById('solutionText');
+            
+            if (solutionPanel.style.display === 'block') {
+                solutionPanel.style.display = 'none';
+                return;
+            }
+            
+            fetch(`/get_loesung/${currentChapter}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    solutionText.textContent = data.loesung;
+                } else {
+                    solutionText.textContent = data.error;
+                }
+                solutionPanel.style.display = 'block';
+            })
+            .catch(err => {
+                solutionText.textContent = 'Fehler beim Laden der Lösung.';
+                solutionPanel.style.display = 'block';
+            });
+        }
+
+        // Editor leeren
+        function clearEditor() {
+            document.getElementById('sqlEditor').value = '';
+            document.getElementById('messageArea').innerHTML = '';
+            document.getElementById('resultsPanel').style.display = 'none';
+        }
+
+        // Navigation
+        function goHome() {
+            window.location.href = '/';
+        }
+
+        function showDatabaseExplorer() {
+            window.open('/datenbank_explorer', '_blank');
+        }
+
+        function previousChapter() {
+            if (currentChapter > 1) {
+                window.location.href = `/kapitel/${currentChapter - 1}`;
+            }
+        }
+
+        function nextChapter() {
+            if (currentChapter < 30) {
+                window.location.href = `/kapitel/${currentChapter + 1}`;
+            }
+        }
+
+        // Tastatur-Shortcuts
+        document.getElementById('sqlEditor').addEventListener('keydown', function(e) {
+            // Ctrl+Enter oder Cmd+Enter: SQL ausführen
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                executeSQL();
+            }
+            
+            // Tab-Unterstützung für Einrückung
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = this.selectionStart;
+                const end = this.selectionEnd;
+                this.value = this.value.substring(0, start) + '    ' + this.value.substring(end);
+                this.selectionStart = this.selectionEnd = start + 4;
+            }
+        });
+
+        // Initialisierung
+        document.addEventListener('DOMContentLoaded', function() {
+            createStarField();
+            
+            // Fokus auf SQL-Editor setzen
+            document.getElementById('sqlEditor').focus();
+        });
+    </script>
+</body>
+</html>
