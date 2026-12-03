@@ -237,7 +237,9 @@ Im Entwicklermodus gilt:
 - Docker: `docker-compose up --build -d` → http://localhost:5000 (nutzt den Produktionsserver *waitress*; die Datenbank liegt im benannten Volume `andromeda-data` und überlebt Container-Neustarts)
 
 ### Öffentlich online spielen
-Das Spiel kann über Render bereitgestellt werden. Das Repository enthält dafür eine `render.yaml`-Konfiguration. Nach dem Verbinden des GitHub-Repositories mit Render wird eine öffentliche `onrender.com`-Adresse bereitgestellt.
+**Jetzt spielen:** [SQL-Adventure: Mission Andromeda](https://mission-andromeda.onrender.com/)
+
+Das Spiel läuft öffentlich auf Render. Die Bereitstellung ist in `render.yaml` konfiguriert.
 
 Der kostenlose Render-Dienst verwendet ein flüchtiges Dateisystem. Deshalb können Spielstände nach Neustarts, Deployments oder einem Aufwachen aus dem Ruhezustand verloren gehen. Für dauerhaft gespeicherte Spielstände ist ein kostenpflichtiger Dienst mit persistentem Speicher erforderlich.
 
